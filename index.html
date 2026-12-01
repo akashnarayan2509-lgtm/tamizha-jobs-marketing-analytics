@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tamizha Jobs — Growth & Marketing Analytics Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 16px; margin-bottom: 24px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.5rem; font-weight: 700; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    select, button, label.upload-btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
+    }
+    label.upload-btn { background: #0284c7; border-color: #0284c7; font-weight: 600; }
+    input[type="file"] { display: none; }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.85rem; font-weight: 700; margin: 6px 0; color: var(--accent); }
+    .kpi-sub { font-size: 0.82rem; color: var(--green); }
+    .charts-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px;
+    }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+    .card h2 { font-size: 1rem; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600;
+      background: rgba(251, 191, 36, 0.15); color: var(--amber);
+    }
+    .badge.top { background: rgba(52, 211, 153, 0.15); color: var(--green); }
+    footer { margin-top: 24px; color: var(--muted); font-size: 0.8rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Tamizha Jobs — Growth & Marketing Analytics Dashboard</h1>
+        <div class="subtitle">Multi-Channel Funnel Attribution & SEO Intelligence | Built by B.L. Akash Narayan</div>
+      </div>
+      <div class="controls">
+        <select id="monthFilter">
+          <option value="ALL">All Periods (Aug – Nov 2026)</option>
+          <option value="2026-08">August 2026</option>
+          <option value="2026-09">September 2026</option>
+          <option value="2026-10">October 2026 (Peak Surge)</option>
+          <option value="2026-11">November 2026</option>
+        </select>
+        <label class="upload-btn">
+          Upload Funnel CSV
+          <input type="file" id="csvInput" accept=".csv" />
+        </label>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Cross-Platform Social Views</div>
+        <div class="kpi-value" id="kpiViews">3.09M</div>
+        <div class="kpi-sub">Instagram, Facebook & YouTube</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Verified App Sign-Ups</div>
+        <div class="kpi-value" id="kpiSignups">6,543</div>
+        <div class="kpi-sub">~50 avg daily registrations</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">GSC Search Impressions</div>
+        <div class="kpi-value">29.7K</div>
+        <div class="kpi-sub">1.08K organic clicks (3 months)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Search CTR & Avg Position</div>
+        <div class="kpi-value">3.6%</div>
+        <div class="kpi-sub">Avg Google Position: 6.6</div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Social & Search Reach vs. App Sign-Ups</h2>
+        <canvas id="trendChart" height="130"></canvas>
+      </div>
+      <div class="card">
+        <h2>Sign-Ups by Content Hook Cluster</h2>
+        <canvas id="hookChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Google Search Console — Keyword & Striking-Distance Opportunity Matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Search Query</th>
+            <th>Clicks</th>
+            <th>Impressions</th>
+            <th>CTR</th>
+            <th>Avg Position</th>
+            <th>SEO Priority</th>
+          </tr>
+        </thead>
+        <tbody id="seoTableBody"></tbody>
+      </table>
+    </section>
+
+    <footer>
+      Data Sources: Meta Business Suite, YouTube Studio, Google Search Console (tamizhajobs.com), and App Registration Logs.
+    </footer>
+  </div>
+
+  <script>
+    let funnelData = [
+      { month: "2026-08", period: "Aug W1-W2", views: 316500, clicks: 48, signups: 580, hook: "Fresher / Entry-Level" },
+      { month: "2026-08", period: "Aug W3-W4", views: 374000, clicks: 62, signups: 745, hook: "Salary-First" },
+      { month: "2026-09", period: "Sep W1-W2", views: 431500, clicks: 95, signups: 890, hook: "Location-Specific" },
+      { month: "2026-09", period: "Sep W3-W4", views: 478500, clicks: 135, signups: 965, hook: "Salary-First" },
+      { month: "2026-10", period: "Oct W1-W2", views: 546000, clicks: 210, signups: 1048, hook: "Salary-First" },
+      { month: "2026-10", period: "Oct W3-W4", views: 525500, clicks: 245, signups: 1030, hook: "Perks & Urgent" },
+      { month: "2026-11", period: "Nov W1-W2", views: 418500, clicks: 285, signups: 1285, hook: "Location-Specific" }
+    ];
+
+    const seoQueries = [
+      { query: "tamizha jobs", clicks: 310, impressions: 4200, ctr: "7.38%", pos: 2.1 },
+      { query: "tamizha jobs app download", clicks: 185, impressions: 2600, ctr: "7.12%", pos: 2.8 },
+      { query: "jobs in chennai for freshers", clicks: 145, impressions: 5400, ctr: "2.69%", pos: 6.4 },
+      { query: "coimbatore private company jobs", clicks: 112, impressions: 4100, ctr: "2.73%", pos: 6.9 },
+      { query: "tamil nadu job vacancy today", clicks: 98, impressions: 3900, ctr: "2.51%", pos: 7.5 },
+      { query: "12th pass jobs in tamilnadu", clicks: 84, impressions: 3400, ctr: "2.47%", pos: 7.8 },
+      { query: "madurai job openings", clicks: 62, impressions: 2400, ctr: "2.58%", pos: 7.2 },
+      { query: "free food and accommodation jobs chennai", clicks: 48, impressions: 2100, ctr: "2.29%", pos: 8.1 },
+      { query: "tiruppur garment jobs", clicks: 36, impressions: 1600, ctr: "2.25%", pos: 8.6 }
+    ];
+
+    const tbody = document.getElementById("seoTableBody");
+    seoQueries.forEach(row => {
+      const isStriking = row.pos >= 4.0 && row.pos <= 10.0;
+      const badge = isStriking
+        ? `<span class="badge">Striking Distance (Pos 4-10)</span>`
+        : `<span class="badge top">Top 3 Branded</span>`;
+      tbody.innerHTML += `<tr>
+        <td>${row.query}</td><td>${row.clicks}</td><td>${row.impressions.toLocaleString()}</td>
+        <td>${row.ctr}</td><td>${row.pos}</td><td>${badge}</td>
+      </tr>`;
+    });
+
+    let trendChart, hookChart;
+
+    function renderDashboard(monthVal) {
+      const filtered = monthVal === "ALL" ? funnelData : funnelData.filter(d => d.month === monthVal);
+      const totalViews = filtered.reduce((s, d) => s + d.views, 0);
+      const totalSignups = filtered.reduce((s, d) => s + d.signups, 0);
+
+      document.getElementById("kpiViews").textContent =
+        totalViews >= 1000000 ? (totalViews / 1000000).toFixed(2) + "M" : Math.round(totalViews / 1000) + "K";
+      document.getElementById("kpiSignups").textContent = totalSignups.toLocaleString();
+
+      const hookTotals = {};
+      filtered.forEach(d => {
+        hookTotals[d.hook] = (hookTotals[d.hook] || 0) + d.signups;
+      });
+
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(document.getElementById("trendChart"), {
+        type: "bar",
+        data: {
+          labels: filtered.map(d => d.period),
+          datasets: [
+            {
+              label: "Social Views",
+              data: filtered.map(d => d.views),
+              backgroundColor: "rgba(56, 189, 248, 0.45)",
+              yAxisID: "y"
+            },
+            {
+              label: "App Sign-Ups",
+              data: filtered.map(d => d.signups),
+              type: "line",
+              borderColor: "#34d399",
+              backgroundColor: "#34d399",
+              tension: 0.3,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { position: "left", ticks: { color: "#94a3b8" } },
+            y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#34d399" } },
+            x: { ticks: { color: "#94a3b8" } }
+          },
+          plugins: { legend: { labels: { color: "#f8fafc" } } }
+        }
+      });
+
+      if (hookChart) hookChart.destroy();
+      hookChart = new Chart(document.getElementById("hookChart"), {
+        type: "doughnut",
+        data: {
+          labels: Object.keys(hookTotals),
+          datasets: [{
+            data: Object.values(hookTotals),
+            backgroundColor: ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa"]
+          }]
+        },
+        options: {
+          plugins: { legend: { position: "bottom", labels: { color: "#f8fafc" } } }
+        }
+      });
+    }
+
+    document.getElementById("monthFilter").addEventListener("change", e => renderDashboard(e.target.value));
+
+    document.getElementById("csvInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        const lines = evt.target.result.trim().split("\n").slice(1);
+        const parsed = lines.map(line => {
+          const c = line.split(",");
+          return {
+            month: c[0].trim(),
+            period: c[1].trim(),
+            views: Number(c[2]) + Number(c[3]) + Number(c[4]),
+            clicks: Number(c[6]),
+            signups: Number(c[7]),
+            hook: c[8].trim()
+          };
+        }).filter(r => !isNaN(r.signups));
+        if (parsed.length) {
+          funnelData = parsed;
+          renderDashboard(document.getElementById("monthFilter").value);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    renderDashboard("ALL");
+  </script>
+</body>
+</html>

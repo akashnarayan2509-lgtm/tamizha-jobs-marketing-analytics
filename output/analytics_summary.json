@@ -1,0 +1,94 @@
+{
+  "kpis": {
+    "total_social_views": 3090500,
+    "total_app_signups": 6543,
+    "total_gsc_clicks": 1080,
+    "total_gsc_impressions": 29700,
+    "avg_gsc_ctr_pct": 3.64,
+    "avg_gsc_position": 6.4
+  },
+  "signup_correlations": {
+    "instagram_views": 0.296,
+    "facebook_views": 0.87,
+    "youtube_views": 0.827,
+    "search_clicks": 0.929,
+    "app_signups": 1.0
+  },
+  "hook_performance": [
+    {
+      "top_hook_category": "Salary-First",
+      "periods": 3,
+      "total_views": 1398500,
+      "total_signups": 2758
+    },
+    {
+      "top_hook_category": "Location-Specific",
+      "periods": 2,
+      "total_views": 850000,
+      "total_signups": 2175
+    },
+    {
+      "top_hook_category": "Perks & Urgent",
+      "periods": 1,
+      "total_views": 525500,
+      "total_signups": 1030
+    },
+    {
+      "top_hook_category": "Fresher / Entry-Level",
+      "periods": 1,
+      "total_views": 316500,
+      "total_signups": 580
+    }
+  ],
+  "striking_distance_seo": [
+    {
+      "query": "jobs in chennai for freshers",
+      "clicks": 145,
+      "impressions": 5400,
+      "ctr_pct": 2.69,
+      "avg_position": 6.4
+    },
+    {
+      "query": "coimbatore private company jobs",
+      "clicks": 112,
+      "impressions": 4100,
+      "ctr_pct": 2.73,
+      "avg_position": 6.9
+    },
+    {
+      "query": "tamil nadu job vacancy today",
+      "clicks": 98,
+      "impressions": 3900,
+      "ctr_pct": 2.51,
+      "avg_position": 7.5
+    },
+    {
+      "query": "12th pass jobs in tamilnadu",
+      "clicks": 84,
+      "impressions": 3400,
+      "ctr_pct": 2.47,
+      "avg_position": 7.8
+    },
+    {
+      "query": "madurai job openings",
+      "clicks": 62,
+      "impressions": 2400,
+      "ctr_pct": 2.58,
+      "avg_position": 7.2
+    },
+    {
+      "query": "free food and accommodation jobs chennai",
+      "clicks": 48,
+      "impressions": 2100,
+      "ctr_pct": 2.29,
+      "avg_position": 8.1
+    },
+    {
+      "query": "tiruppur garment jobs",
+      "clicks": 36,
+      "impressions": 1600,
+      "ctr_pct": 2.25,
+      "avg_position": 8.6
+    }
+  ]
+}
