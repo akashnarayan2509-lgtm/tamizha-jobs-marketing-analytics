@@ -1,279 +1,1408 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamizha Jobs — Growth & Marketing Analytics Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #34d399;
-      --amber: #fbbf24;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px;
-      line-height: 1.5;
-    }
-    .container { max-width: 1200px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between;
-      align-items: center; gap: 16px; margin-bottom: 24px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
-    }
-    h1 { font-size: 1.5rem; font-weight: 700; }
-    .subtitle { color: var(--muted); font-size: 0.9rem; }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    select, button, label.upload-btn {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; cursor: pointer;
-    }
-    label.upload-btn { background: #0284c7; border-color: #0284c7; font-weight: 600; }
-    input[type="file"] { display: none; }
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px; margin-bottom: 24px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
-    }
-    .kpi-label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .kpi-value { font-size: 1.85rem; font-weight: 700; margin: 6px 0; color: var(--accent); }
-    .kpi-sub { font-size: 0.82rem; color: var(--green); }
-    .charts-grid {
-      display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px;
-    }
-    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
-    .card h2 { font-size: 1rem; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-    .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 600;
-      background: rgba(251, 191, 36, 0.15); color: var(--amber);
-    }
-    .badge.top { background: rgba(52, 211, 153, 0.15); color: var(--green); }
-    footer { margin-top: 24px; color: var(--muted); font-size: 0.8rem; text-align: center; }
-  </style>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Tamizha Jobs — Growth & Marketing Analytics Dashboard | B.L Akash Narayan</title>
+ <meta name="description" content="Interactive multi-channel marketing analytics dashboard for Tamizha Jobs (Aug–Dec 2026) tracking 3.1M+ cross-platform views, 23K+ followers, 50.2K Google Search Console impressions, and 7,550 app sign-ups." />
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+ <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+ <style>
+ :root {
+ --bg: #f4f6f9;
+ --surface: #ffffff;
+ --surface-alt: #f8fafc;
+ --ink: #0f172a;
+ --ink-secondary: #475569;
+ --ink-muted: #64748b;
+ --border: #e2e8f0;
+ --primary: #0f4c5c;
+ --primary-light: #e6f2f4;
+ --accent: #e36414;
+ --accent-soft: #fff2e8;
+ --teal: #14b8a6;
+ --blue: #2563eb;
+ --indigo: #4f46e5;
+ --rose: #e11d48;
+ --emerald: #059669;
+ --amber: #d97706;
+ --radius: 14px;
+ --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+ --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.09);
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html { scroll-behavior: smooth; }
+ body {
+ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background: var(--bg);
+ color: var(--ink);
+ line-height: 1.55;
+ -webkit-font-smoothing: antialiased;
+ }
+
+ /* Header / Hero */
+ .hero {
+ background: linear-gradient(135deg, #0b2530 0%, #0f4c5c 60%, #155e75 100%);
+ color: #ffffff;
+ padding: 2.5rem 1.5rem 3.5rem;
+ border-bottom: 4px solid var(--accent);
+ }
+ .container {
+ max-width: 1200px;
+ margin: 0 auto;
+ }
+ .hero-top {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 1rem;
+ margin-bottom: 1.75rem;
+ }
+ .brand {
+ display: flex;
+ align-items: center;
+ gap: 0.7rem;
+ font-weight: 700;
+ font-size: 0.95rem;
+ letter-spacing: 0.02em;
+ }
+ .brand-badge {
+ width: 34px;
+ height: 34px;
+ border-radius: 9px;
+ background: var(--accent);
+ display: grid;
+ place-items: center;
+ font-weight: 800;
+ font-size: 0.9rem;
+ color: #fff;
+ }
+ .header-links {
+ display: flex;
+ gap: 0.6rem;
+ flex-wrap: wrap;
+ }
+ .pill-link {
+ color: #e2f1f4;
+ text-decoration: none;
+ font-size: 0.82rem;
+ font-weight: 500;
+ padding: 0.42rem 0.85rem;
+ border-radius: 999px;
+ border: 1px solid rgba(255, 255, 255, 0.25);
+ background: rgba(255, 255, 255, 0.08);
+ transition: background 0.2s ease, transform 0.2s ease;
+ }
+ .pill-link:hover {
+ background: rgba(255, 255, 255, 0.2);
+ transform: translateY(-1px);
+ }
+ .hero-title {
+ font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+ font-weight: 800;
+ letter-spacing: -0.025em;
+ line-height: 1.15;
+ margin-bottom: 0.65rem;
+ }
+ .hero-sub {
+ max-width: 780px;
+ font-size: 1rem;
+ color: rgba(255, 255, 255, 0.86);
+ margin-bottom: 1.25rem;
+ }
+ .meta-strip {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 0.6rem;
+ font-size: 0.8rem;
+ }
+ .meta-chip {
+ background: rgba(15, 23, 42, 0.35);
+ border: 1px solid rgba(255, 255, 255, 0.16);
+ padding: 0.32rem 0.75rem;
+ border-radius: 6px;
+ color: #f1f5f9;
+ }
+ .meta-chip strong { color: #fde68a; font-weight: 600; }
+
+ /* Main Wrapper */
+ .main {
+ margin-top: -2rem;
+ padding: 0 1.5rem 3.5rem;
+ }
+
+ /* KPI Grid */
+ .kpi-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+ gap: 1rem;
+ margin-bottom: 1.75rem;
+ }
+ .kpi-card {
+ background: var(--surface);
+ border-radius: var(--radius);
+ padding: 1.3rem 1.4rem;
+ box-shadow: var(--shadow);
+ border: 1px solid var(--border);
+ transition: box-shadow 0.2s ease, transform 0.2s ease;
+ position: relative;
+ overflow: hidden;
+ }
+ .kpi-card:hover {
+ box-shadow: var(--shadow-hover);
+ transform: translateY(-2px);
+ }
+ .kpi-card::before {
+ content: '';
+ position: absolute;
+ top: 0; left: 0; right: 0;
+ height: 3.5px;
+ background: var(--card-accent, var(--primary));
+ }
+ .kpi-label {
+ font-size: 0.76rem;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--ink-muted);
+ font-weight: 600;
+ margin-bottom: 0.35rem;
+ }
+ .kpi-value {
+ font-size: 2rem;
+ font-weight: 800;
+ letter-spacing: -0.025em;
+ color: var(--ink);
+ line-height: 1.1;
+ margin-bottom: 0.45rem;
+ }
+ .kpi-delta {
+ display: inline-flex;
+ align-items: center;
+ gap: 0.25rem;
+ font-size: 0.77rem;
+ font-weight: 600;
+ padding: 0.18rem 0.52rem;
+ border-radius: 999px;
+ margin-bottom: 0.4rem;
+ }
+ .delta-up { background: #dcfce7; color: #166534; }
+ .delta-neutral { background: var(--primary-light); color: var(--primary); }
+ .delta-amber { background: #fef3c7; color: #92400e; }
+ .kpi-note {
+ font-size: 0.76rem;
+ color: var(--ink-muted);
+ }
+
+ /* Tabs */
+ .tab-bar {
+ display: flex;
+ gap: 0.45rem;
+ flex-wrap: wrap;
+ background: var(--surface);
+ padding: 0.45rem;
+ border-radius: 12px;
+ border: 1px solid var(--border);
+ box-shadow: var(--shadow);
+ margin-bottom: 1.5rem;
+ }
+ .tab-btn {
+ appearance: none;
+ border: none;
+ background: transparent;
+ color: var(--ink-secondary);
+ font-family: inherit;
+ font-size: 0.86rem;
+ font-weight: 600;
+ padding: 0.6rem 1.05rem;
+ border-radius: 8px;
+ cursor: pointer;
+ transition: all 0.18s ease;
+ }
+ .tab-btn:hover {
+ background: var(--surface-alt);
+ color: var(--ink);
+ }
+ .tab-btn.active {
+ background: var(--primary);
+ color: #fff;
+ }
+ .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+ .tab-panel.active { display: block; }
+ @keyframes fadeIn {
+ from { opacity: 0; transform: translateY(4px); }
+ to { opacity: 1; transform: translateY(0); }
+ }
+
+ /* Cards & Layouts */
+ .grid-2 {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+ gap: 1.25rem;
+ margin-bottom: 1.25rem;
+ }
+ .card {
+ background: var(--surface);
+ border-radius: var(--radius);
+ padding: 1.4rem 1.5rem;
+ box-shadow: var(--shadow);
+ border: 1px solid var(--border);
+ margin-bottom: 1.25rem;
+ }
+ .grid-2 .card { margin-bottom: 0; }
+ .card-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 0.75rem;
+ flex-wrap: wrap;
+ margin-bottom: 1rem;
+ }
+ .card-title {
+ font-size: 1.02rem;
+ font-weight: 700;
+ color: var(--ink);
+ }
+ .card-sub {
+ font-size: 0.8rem;
+ color: var(--ink-muted);
+ margin-top: 0.15rem;
+ }
+ .scope-badge {
+ font-size: 0.72rem;
+ font-weight: 600;
+ padding: 0.22rem 0.6rem;
+ border-radius: 6px;
+ background: var(--primary-light);
+ color: var(--primary);
+ white-space: nowrap;
+ }
+ .scope-badge.baseline {
+ background: #f1f5f9;
+ color: #475569;
+ }
+ .scope-badge.live {
+ background: #ecfdf5;
+ color: #065f46;
+ }
+ .chart-wrap {
+ position: relative;
+ height: 290px;
+ width: 100%;
+ }
+ .chart-wrap.tall { height: 330px; }
+ .chart-wrap.short { height: 240px; }
+
+ /* Mini KPI Row inside Tabs */
+ .mini-stats {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+ gap: 0.8rem;
+ margin-bottom: 1.25rem;
+ }
+ .mini-stat {
+ background: var(--surface-alt);
+ border: 1px solid var(--border);
+ border-radius: 10px;
+ padding: 0.85rem 1rem;
+ }
+ .mini-stat .m-label {
+ font-size: 0.73rem;
+ color: var(--ink-muted);
+ font-weight: 600;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ }
+ .mini-stat .m-val {
+ font-size: 1.35rem;
+ font-weight: 800;
+ color: var(--ink);
+ margin-top: 0.15rem;
+ }
+ .mini-stat .m-sub {
+ font-size: 0.73rem;
+ color: var(--ink-secondary);
+ margin-top: 0.1rem;
+ }
+ .m-up { color: var(--emerald); font-weight: 600; }
+ .m-down { color: var(--rose); font-weight: 600; }
+
+ /* Tables */
+ .table-wrap { overflow-x: auto; }
+ table {
+ width: 100%;
+ border-collapse: collapse;
+ font-size: 0.85rem;
+ }
+ th {
+ text-align: left;
+ padding: 0.7rem 0.8rem;
+ background: var(--surface-alt);
+ color: var(--ink-secondary);
+ font-weight: 600;
+ font-size: 0.75rem;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ border-bottom: 1.5px solid var(--border);
+ white-space: nowrap;
+ }
+ td {
+ padding: 0.72rem 0.8rem;
+ border-bottom: 1px solid var(--border);
+ color: var(--ink);
+ vertical-align: middle;
+ }
+ tr:last-child td { border-bottom: none; }
+ tbody tr:hover { background: #f8fafc; }
+ .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+ .tag {
+ display: inline-block;
+ font-size: 0.71rem;
+ font-weight: 600;
+ padding: 0.18rem 0.5rem;
+ border-radius: 5px;
+ margin: 0.1rem 0.15rem 0.1rem 0;
+ white-space: nowrap;
+ }
+ .tag-salary { background: #fef3c7; color: #92400e; }
+ .tag-loc { background: #dbeafe; color: #1e40af; }
+ .tag-perk { background: #dcfce7; color: #166534; }
+ .tag-entry { background: #f3e8ff; color: #6b21a8; }
+
+ /* Progress Bars */
+ .bar-row { margin-bottom: 0.85rem; }
+ .bar-row:last-child { margin-bottom: 0; }
+ .bar-top {
+ display: flex;
+ justify-content: space-between;
+ font-size: 0.83rem;
+ font-weight: 600;
+ margin-bottom: 0.3rem;
+ }
+ .bar-track {
+ height: 10px;
+ background: #e2e8f0;
+ border-radius: 999px;
+ overflow: hidden;
+ }
+ .bar-fill {
+ height: 100%;
+ border-radius: 999px;
+ transition: width 0.5s ease;
+ }
+
+ /* Callout / Insights */
+ .insight-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+ gap: 1rem;
+ }
+ .insight-box {
+ background: var(--surface-alt);
+ border-left: 3.5px solid var(--primary);
+ border-radius: 8px;
+ padding: 0.95rem 1.05rem;
+ font-size: 0.85rem;
+ color: var(--ink-secondary);
+ }
+ .insight-box.orange { border-left-color: var(--accent); }
+ .insight-box.emerald { border-left-color: var(--emerald); }
+ .insight-box h4 {
+ font-size: 0.86rem;
+ font-weight: 700;
+ color: var(--ink);
+ margin-bottom: 0.25rem;
+ }
+
+ /* Footer */
+ .footer {
+ border-top: 1px solid var(--border);
+ background: var(--surface);
+ padding: 1.5rem;
+ text-align: center;
+ font-size: 0.82rem;
+ color: var(--ink-muted);
+ }
+ .footer a {
+ color: var(--primary);
+ font-weight: 600;
+ text-decoration: none;
+ }
+ .footer a:hover { text-decoration: underline; }
+
+ @media (max-width: 640px) {
+ .hero { padding: 1.75rem 1rem 2.75rem; }
+ .main { padding: 0 1rem 2.5rem; }
+ .grid-2 { grid-template-columns: 1fr; }
+ .chart-wrap { height: 250px; }
+ .tab-btn { font-size: 0.8rem; padding: 0.5rem 0.75rem; }
+ }
+ </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Tamizha Jobs — Growth & Marketing Analytics Dashboard</h1>
-        <div class="subtitle">Multi-Channel Funnel Attribution & SEO Intelligence | Built by B.L. Akash Narayan</div>
-      </div>
-      <div class="controls">
-        <select id="monthFilter">
-          <option value="ALL">All Periods (Aug – Nov 2026)</option>
-          <option value="2026-08">August 2026</option>
-          <option value="2026-09">September 2026</option>
-          <option value="2026-10">October 2026 (Peak Surge)</option>
-          <option value="2026-11">November 2026</option>
-        </select>
-        <label class="upload-btn">
-          Upload Funnel CSV
-          <input type="file" id="csvInput" accept=".csv" />
-        </label>
-      </div>
-    </header>
 
-    <section class="kpi-grid">
-      <div class="card">
-        <div class="kpi-label">Cross-Platform Social Views</div>
-        <div class="kpi-value" id="kpiViews">3.09M</div>
-        <div class="kpi-sub">Instagram, Facebook & YouTube</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Verified App Sign-Ups</div>
-        <div class="kpi-value" id="kpiSignups">6,543</div>
-        <div class="kpi-sub">~50 avg daily registrations</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">GSC Search Impressions</div>
-        <div class="kpi-value">29.7K</div>
-        <div class="kpi-sub">1.08K organic clicks (3 months)</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Search CTR & Avg Position</div>
-        <div class="kpi-value">3.6%</div>
-        <div class="kpi-sub">Avg Google Position: 6.6</div>
-      </div>
-    </section>
+ <!-- HERO HEADER -->
+ <header class="hero">
+ <div class="container">
+ <div class="hero-top">
+ <div class="brand">
+ <span class="brand-badge">TJ</span>
+ <span>Tamizha Jobs · Marketing Analytics</span>
+ </div>
+ <nav class="header-links" aria-label="Profile links">
+ <a class="pill-link" href="https://github.com/akashnarayan2509-lgtm/tamizha-jobs-marketing-analytics" target="_blank" rel="noopener">GitHub Repo</a>
+ <a class="pill-link" href="https://www.linkedin.com/in/akash-narayan25/" target="_blank" rel="noopener">LinkedIn</a>
+ <a class="pill-link" href="mailto:akashnarayan2509@gmail.com">Email</a>
+ </nav>
+ </div>
+ <h1 class="hero-title">Tamizha Jobs Growth &amp; Marketing Analytics Dashboard</h1>
+ <p class="hero-sub">
+ Multi-channel performance tracking for the Tamizha Jobs mobile app across Instagram, Facebook, YouTube Shorts,
+ and Google Search Console — built by <strong>B.L Akash Narayan</strong> (Digital Marketing Intern, Jime Developers).
+ </p>
+ <div class="meta-strip">
+ <span class="meta-chip"><strong>Stack:</strong> Python (Pandas) · HTML/CSS/JS · Chart.js · GSC Exports</span>
+ <span class="meta-chip"><strong>Market Focus:</strong> Tamil Nadu Recruitment</span>
+ </div>
+ </div>
+ </header>
 
-    <section class="charts-grid">
-      <div class="card">
-        <h2>Social & Search Reach vs. App Sign-Ups</h2>
-        <canvas id="trendChart" height="130"></canvas>
-      </div>
-      <div class="card">
-        <h2>Sign-Ups by Content Hook Cluster</h2>
-        <canvas id="hookChart" height="220"></canvas>
-      </div>
-    </section>
+ <!-- MAIN CONTENT -->
+ <main class="main">
+ <div class="container">
 
-    <section class="card">
-      <h2>Google Search Console — Keyword & Striking-Distance Opportunity Matrix</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Search Query</th>
-            <th>Clicks</th>
-            <th>Impressions</th>
-            <th>CTR</th>
-            <th>Avg Position</th>
-            <th>SEO Priority</th>
-          </tr>
-        </thead>
-        <tbody id="seoTableBody"></tbody>
-      </table>
-    </section>
+ <!-- TOP HEADLINE KPIs -->
+ <section class="kpi-grid" aria-label="Headline performance metrics">
+ <div class="kpi-card" style="--card-accent: #0f4c5c;">
+ <div class="kpi-label">App Sign-Ups (Total)</div>
+ <div class="kpi-value">7,550</div>
+ <span class="kpi-delta delta-up">↑ +1,007 (+15.4%) vs. Nov</span>
+ <div class="kpi-note">Up from 6,543 (Aug–Nov baseline; Oct peak: 2,078)</div>
+ </div>
+ <div class="kpi-card" style="--card-accent: #e36414;">
+ <div class="kpi-label">Cross-Platform Views</div>
+ <div class="kpi-value">3.1M+</div>
+ <span class="kpi-delta delta-neutral">IG · FB · YT Shorts</span>
+ <div class="kpi-note">IG 1.67M+ · FB 1.3M · YT Shorts 135.5K</div>
+ </div>
+ <div class="kpi-card" style="--card-accent: #2563eb;">
+ <div class="kpi-label">Combined Followers &amp; Subs</div>
+ <div class="kpi-value">23.4K+</div>
+ <span class="kpi-delta delta-up">↑ IG ~16,985 · YT +420</span>
+ <div class="kpi-note">Incl. FB 6K (Aug–Nov 2026 baseline)</div>
+ </div>
+ <div class="kpi-card" style="--card-accent: #059669;">
+ <div class="kpi-label">GSC Search Impressions</div>
+ <div class="kpi-value">50.2K</div>
+ <span class="kpi-delta delta-up">↑ +69.0% vs. 29.7K</span>
+ <div class="kpi-note">1.81K clicks · 3.6% CTR · Avg. Pos. 6.9</div>
+ </div>
+ </section>
 
-    <footer>
-      Data Sources: Meta Business Suite, YouTube Studio, Google Search Console (tamizhajobs.com), and App Registration Logs.
-    </footer>
-  </div>
+ <!-- INTERACTIVE NAVIGATION TABS -->
+ <div class="tab-bar" role="tablist" aria-label="Analytics sections">
+ <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram">Instagram (30D)</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="youtube">YouTube Shorts</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="seo">Search Console (SEO)</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="strategy">Hook Strategy &amp; Notes</button>
+ </div>
 
-  <script>
-    let funnelData = [
-      { month: "2026-08", period: "Aug W1-W2", views: 316500, clicks: 48, signups: 580, hook: "Fresher / Entry-Level" },
-      { month: "2026-08", period: "Aug W3-W4", views: 374000, clicks: 62, signups: 745, hook: "Salary-First" },
-      { month: "2026-09", period: "Sep W1-W2", views: 431500, clicks: 95, signups: 890, hook: "Location-Specific" },
-      { month: "2026-09", period: "Sep W3-W4", views: 478500, clicks: 135, signups: 965, hook: "Salary-First" },
-      { month: "2026-10", period: "Oct W1-W2", views: 546000, clicks: 210, signups: 1048, hook: "Salary-First" },
-      { month: "2026-10", period: "Oct W3-W4", views: 525500, clicks: 245, signups: 1030, hook: "Perks & Urgent" },
-      { month: "2026-11", period: "Nov W1-W2", views: 418500, clicks: 285, signups: 1285, hook: "Location-Specific" }
-    ];
+ <!-- TAB 1: OVERVIEW -->
+ <section id="tab-overview" class="tab-panel active" role="tabpanel">
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Cumulative Views by Platform</h2>
+ <p class="card-sub">Cross-channel reach (~3.11M+ total views across campaign)</p>
+ </div>
+ <span class="scope-badge baseline">Mixed Window · Labeled</span>
+ </div>
+ <div class="chart-wrap">
+ <canvas id="channelViewsChart"></canvas>
+ </div>
+ </div>
 
-    const seoQueries = [
-      { query: "tamizha jobs", clicks: 310, impressions: 4200, ctr: "7.38%", pos: 2.1 },
-      { query: "tamizha jobs app download", clicks: 185, impressions: 2600, ctr: "7.12%", pos: 2.8 },
-      { query: "jobs in chennai for freshers", clicks: 145, impressions: 5400, ctr: "2.69%", pos: 6.4 },
-      { query: "coimbatore private company jobs", clicks: 112, impressions: 4100, ctr: "2.73%", pos: 6.9 },
-      { query: "tamil nadu job vacancy today", clicks: 98, impressions: 3900, ctr: "2.51%", pos: 7.5 },
-      { query: "12th pass jobs in tamilnadu", clicks: 84, impressions: 3400, ctr: "2.47%", pos: 7.8 },
-      { query: "madurai job openings", clicks: 62, impressions: 2400, ctr: "2.58%", pos: 7.2 },
-      { query: "free food and accommodation jobs chennai", clicks: 48, impressions: 2100, ctr: "2.29%", pos: 8.1 },
-      { query: "tiruppur garment jobs", clicks: 36, impressions: 1600, ctr: "2.25%", pos: 8.6 }
-    ];
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Audience Distribution (Followers &amp; Subs)</h2>
+ <p class="card-sub">Instagram Dec 2026 · YouTube gained · Facebook Aug–Nov baseline</p>
+ </div>
+ <span class="scope-badge live">Updated Dec 2026</span>
+ </div>
+ <div class="chart-wrap">
+ <canvas id="audienceMixChart"></canvas>
+ </div>
+ </div>
+ </div>
 
-    const tbody = document.getElementById("seoTableBody");
-    seoQueries.forEach(row => {
-      const isStriking = row.pos >= 4.0 && row.pos <= 10.0;
-      const badge = isStriking
-        ? `<span class="badge">Striking Distance (Pos 4-10)</span>`
-        : `<span class="badge top">Top 3 Branded</span>`;
-      tbody.innerHTML += `<tr>
-        <td>${row.query}</td><td>${row.clicks}</td><td>${row.impressions.toLocaleString()}</td>
-        <td>${row.ctr}</td><td>${row.pos}</td><td>${badge}</td>
-      </tr>`;
-    });
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">App Sign-Up Progression</h2>
+ <p class="card-sub">Reported cumulative sign-ups from internship launch to close</p>
+ </div>
+ <span class="scope-badge live">7,550 Verified</span>
+ </div>
+ <div class="chart-wrap short">
+ <canvas id="signupGrowthChart"></canvas>
+ </div>
+ </div>
 
-    let trendChart, hookChart;
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Facebook Baseline Snapshot</h2>
+ <p class="card-sub">Jime Developers campaign baseline (Aug – Nov 2026)</p>
+ </div>
+ <span class="scope-badge baseline">Aug–Nov 2026 Baseline</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Total Views</div>
+ <div class="m-val">1.3M</div>
+ <div class="m-sub">Organic + short video</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Non-Follower Reach</div>
+ <div class="m-val">98%</div>
+ <div class="m-sub">Discovery-driven reach</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Engagements</div>
+ <div class="m-val">20K</div>
+ <div class="m-sub">Likes, shares &amp; comments</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Followers</div>
+ <div class="m-val">6,000</div>
+ <div class="m-sub">Baseline snapshot</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">DM Inquiries</div>
+ <div class="m-val">64</div>
+ <div class="m-sub"><span class="m-up">11× growth</span></div>
+ </div>
+ </div>
+ <p class="kpi-note">
+ Note: Facebook metrics represent the Aug–Nov 2026 campaign baseline recorded prior to final Dec 2026 handover.
+ Instagram 4-month baseline recorded 1.67M+ views, 58K+ interactions, 11K profile visits, and 623 bio-link taps.
+ </p>
+ </div>
+ </div>
 
-    function renderDashboard(monthVal) {
-      const filtered = monthVal === "ALL" ? funnelData : funnelData.filter(d => d.month === monthVal);
-      const totalViews = filtered.reduce((s, d) => s + d.views, 0);
-      const totalSignups = filtered.reduce((s, d) => s + d.signups, 0);
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Key Executive Takeaways</h2>
+ <p class="card-sub">High-impact signals across social, search, and app conversion</p>
+ </div>
+ </div>
+ <div class="insight-grid">
+ <div class="insight-box">
+ <h4>Discovery-First Growth Engine</h4>
+ 79.3% of Instagram 30-day views (253,829) and 98% of Facebook baseline reach came from non-followers, confirming strong top-of-funnel Tamil job-seeker discovery.
+ </div>
+ <div class="insight-box orange">
+ <h4>Search Visibility Acceleration</h4>
+ GSC impressions jumped +69.0% from 29.7K (3-month view) to 50.2K (6-month view ending Dec 18, 2026), holding a steady 3.6% CTR and 6.9 average position after mid-October.
+ </div>
+ <div class="insight-box emerald">
+ <h4>High-Intent Shorts Conversion</h4>
+ On YouTube Shorts, 42.3% of views became engaged views (57,245 / 135,452), with <em>Work From Home</em> hooks converting at 4.68 subs/1K views — nearly 2× the top-viewed video.
+ </div>
+ </div>
+ </div>
+ </section>
 
-      document.getElementById("kpiViews").textContent =
-        totalViews >= 1000000 ? (totalViews / 1000000).toFixed(2) + "M" : Math.round(totalViews / 1000) + "K";
-      document.getElementById("kpiSignups").textContent = totalSignups.toLocaleString();
+ <!-- TAB 2: INSTAGRAM -->
+ <section id="tab-instagram" class="tab-panel" role="tabpanel">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Instagram Performance Dashboard</h2>
+ <p class="card-sub">30-day snapshot: Nov 18 – Dec 17, 2026 (prior period baseline: Nov 17)</p>
+ </div>
+ <span class="scope-badge live">Nov 18 – Dec 17, 2026</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Total Views</div>
+ <div class="m-val">320,267</div>
+ <div class="m-sub"><span class="m-down">-1.0%</span> vs. Nov 17</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Unique Viewers</div>
+ <div class="m-val">158,458</div>
+ <div class="m-sub"><span class="m-down">-13.1%</span> · 2.02 views/viewer</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Non-Follower Views</div>
+ <div class="m-val">253,829</div>
+ <div class="m-sub">79.3% share · <span class="m-down">-4.1%</span></div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Follower Views</div>
+ <div class="m-val">66,013</div>
+ <div class="m-sub">20.6% share · <span class="m-up">+13.1%</span></div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Total Followers</div>
+ <div class="m-val">~16,985</div>
+ <div class="m-sub">Up from ~16.0K (+~6.1%)</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Net Follower Gain</div>
+ <div class="m-val">+975</div>
+ <div class="m-sub">+1,290 follows · 75.6% retained</div>
+ </div>
+ </div>
+ <p class="kpi-note">
+ Cumulative Aug–Nov 2026 Instagram campaign baseline: <strong>1.67M+ views</strong>, <strong>58K+ interactions</strong>,
+ <strong>11K profile visits</strong>, and <strong>623 bio-link taps</strong>. Daily views spiked to nearly <strong>52K</strong> just before Dec 17, 2026.
+ </p>
+ </div>
 
-      const hookTotals = {};
-      filtered.forEach(d => {
-        hookTotals[d.hook] = (hookTotals[d.hook] || 0) + d.signups;
-      });
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Views by Content Format</h2>
+ <p class="card-sub">Reels dominated 30-day reach (~94.3% of total views)</p>
+ </div>
+ </div>
+ <div style="margin-top: 0.75rem;">
+ <div class="bar-row">
+ <div class="bar-top"><span>Reels</span><span>~302,000 (94.3%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 94.3%; background: #e11d48;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Stories</span><span>~6,900 (2.2%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 4.5%; background: #f59e0b;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Static Posts</span><span>507 (0.16%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 1.5%; background: #0f4c5c;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Live Videos</span><span>0 (0.0%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 0%; background: #94a3b8;"></div></div>
+ </div>
+ </div>
+ <div style="margin-top: 1.4rem;">
+ <h3 style="font-size: 0.9rem; margin-bottom: 0.65rem;">Audience Split: Follower vs. Non-Follower</h3>
+ <div class="chart-wrap" style="height: 195px;">
+ <canvas id="igReachSplitChart"></canvas>
+ </div>
+ </div>
+ </div>
 
-      if (trendChart) trendChart.destroy();
-      trendChart = new Chart(document.getElementById("trendChart"), {
-        type: "bar",
-        data: {
-          labels: filtered.map(d => d.period),
-          datasets: [
-            {
-              label: "Social Views",
-              data: filtered.map(d => d.views),
-              backgroundColor: "rgba(56, 189, 248, 0.45)",
-              yAxisID: "y"
-            },
-            {
-              label: "App Sign-Ups",
-              data: filtered.map(d => d.signups),
-              type: "line",
-              borderColor: "#34d399",
-              backgroundColor: "#34d399",
-              tension: 0.3,
-              yAxisID: "y1"
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          scales: {
-            y: { position: "left", ticks: { color: "#94a3b8" } },
-            y1: { position: "right", grid: { drawOnChartArea: false }, ticks: { color: "#34d399" } },
-            x: { ticks: { color: "#94a3b8" } }
-          },
-          plugins: { legend: { labels: { color: "#f8fafc" } } }
-        }
-      });
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Audience Demographics (Age &amp; Gender)</h2>
+ <p class="card-sub">73.1% of visible audience falls in core 25–44 working age</p>
+ </div>
+ </div>
+ <div class="chart-wrap" style="height: 220px; margin-bottom: 1rem;">
+ <canvas id="igAgeChart"></canvas>
+ </div>
+ <div class="mini-stats" style="margin-bottom: 0;">
+ <div class="mini-stat">
+ <div class="m-label">Men</div>
+ <div class="m-val">59.7%</div>
+ <div class="m-sub">Primary share</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Women</div>
+ <div class="m-val">40.3%</div>
+ <div class="m-sub">Strong gender balance</div>
+ </div>
+ </div>
+ <p class="kpi-note" style="margin-top: 0.65rem;">
+ Visible age brackets (13–44) sum to 84.1%; the remaining ~15.9% represents ages 45+ scrolled below the mobile viewport capture.
+ Minor rounding gap (~10.9K) between rounded format bars and 320,267 total views reflects Instagram's internal dashboard rounding.
+ </p>
+ </div>
+ </div>
+ </section>
 
-      if (hookChart) hookChart.destroy();
-      hookChart = new Chart(document.getElementById("hookChart"), {
-        type: "doughnut",
-        data: {
-          labels: Object.keys(hookTotals),
-          datasets: [{
-            data: Object.values(hookTotals),
-            backgroundColor: ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa"]
-          }]
-        },
-        options: {
-          plugins: { legend: { position: "bottom", labels: { color: "#f8fafc" } } }
-        }
-      });
-    }
+ <!-- TAB 3: YOUTUBE SHORTS -->
+ <section id="tab-youtube" class="tab-panel" role="tabpanel">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">YouTube Shorts Analytics</h2>
+ <p class="card-sub">365-day YouTube Studio view ending Dec 17, 2026 (all active growth: late Aug – Dec 2026)</p>
+ </div>
+ <span class="scope-badge live">Late Aug – Dec 17, 2026</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Shorts Views</div>
+ <div class="m-val">135,452</div>
+ <div class="m-sub">Up from 120.5K+ earlier</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Engaged Views</div>
+ <div class="m-val">57,245</div>
+ <div class="m-sub"><span class="m-up">42.3%</span> engaged ratio</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Subscribers Gained</div>
+ <div class="m-val">+420</div>
+ <div class="m-sub">3.10 subs / 1K views</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Subs / 1K Engaged</div>
+ <div class="m-val">7.34</div>
+ <div class="m-sub">0.73% engaged-to-sub</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Monthly Audience</div>
+ <div class="m-val">7,354</div>
+ <div class="m-sub">28-day viewers (~15.3K peak)</div>
+ </div>
+ </div>
+ <p class="kpi-note">
+ Data notes: YouTube notes that Shorts view totals include co-views effective Nov 16, 2026; the 28-day Monthly Audience figure had 2 days still processing at snapshot capture.
+ </p>
+ </div>
 
-    document.getElementById("monthFilter").addEventListener("change", e => renderDashboard(e.target.value));
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Top 4 Shorts: Reach vs. Subscriber Conversion Efficiency</h2>
+ <p class="card-sub">Comparing raw views (bars) against subscribers gained per 1,000 views (line)</p>
+ </div>
+ </div>
+ <div class="chart-wrap tall">
+ <canvas id="ytCompareChart"></canvas>
+ </div>
+ </div>
 
-    document.getElementById("csvInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = evt => {
-        const lines = evt.target.result.trim().split("\n").slice(1);
-        const parsed = lines.map(line => {
-          const c = line.split(",");
-          return {
-            month: c[0].trim(),
-            period: c[1].trim(),
-            views: Number(c[2]) + Number(c[3]) + Number(c[4]),
-            clicks: Number(c[6]),
-            signups: Number(c[7]),
-            hook: c[8].trim()
-          };
-        }).filter(r => !isNaN(r.signups));
-        if (parsed.length) {
-          funnelData = parsed;
-          renderDashboard(document.getElementById("monthFilter").value);
-        }
-      };
-      reader.readAsText(file);
-    });
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Top 6 Shorts Leaderboard &amp; Hook Cluster Tags</h2>
+ <p class="card-sub">Top 4 Shorts generated 71.1K views (52.5%) and 211 subs (50.2%); top 6 drove 238 subs (56.7%)</p>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>#</th>
+ <th>Short Title (Tamil / English)</th>
+ <th>Hook Clusters</th>
+ <th class="num">Views</th>
+ <th class="num">Subs</th>
+ <th class="num">Subs / 1K Views</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>1</td>
+ <td><strong>Chennai Data Entry Job | ₹25K–₹43K Salary</strong></td>
+ <td>
+ <span class="tag tag-loc">Location</span>
+ <span class="tag tag-salary">Salary-First</span>
+ </td>
+ <td class="num">46,600</td>
+ <td class="num">115</td>
+ <td class="num">2.47</td>
+ </tr>
+ <tr>
+ <td>2</td>
+ <td><strong>சென்னையில் ₹30,000 சம்பளம்! (Chennai ₹30K + Food)</strong></td>
+ <td>
+ <span class="tag tag-loc">Location</span>
+ <span class="tag tag-salary">Salary-First</span>
+ <span class="tag tag-perk">Perks</span>
+ </td>
+ <td class="num">9,300</td>
+ <td class="num">33</td>
+ <td class="num">3.55</td>
+ </tr>
+ <tr>
+ <td>3</td>
+ <td><strong>சென்னையில் Work From Home Job! ₹45K...</strong></td>
+ <td>
+ <span class="tag tag-loc">Location</span>
+ <span class="tag tag-perk">WFH / Perks</span>
+ <span class="tag tag-salary">Salary-First</span>
+ </td>
+ <td class="num">7,900</td>
+ <td class="num">37</td>
+ <td class="num" style="color: var(--emerald);">4.68 ★</td>
+ </tr>
+ <tr>
+ <td>4</td>
+ <td><strong>10th படிச்சிருந்தா போதும்! Chennai Telecalling</strong></td>
+ <td>
+ <span class="tag tag-entry">10th Pass / Entry</span>
+ <span class="tag tag-loc">Location</span>
+ </td>
+ <td class="num">7,300</td>
+ <td class="num">26</td>
+ <td class="num">3.56</td>
+ </tr>
+ <tr>
+ <td>5</td>
+ <td><strong>கும்பகோணத்துல ₹13,000 சம்பளம் + 3 வே... (Kumbakonam)</strong></td>
+ <td>
+ <span class="tag tag-loc">Tier-2/3 City</span>
+ <span class="tag tag-salary">Salary-First</span>
+ </td>
+ <td class="num">—</td>
+ <td class="num">14</td>
+ <td class="num">—</td>
+ </tr>
+ <tr>
+ <td>6</td>
+ <td><strong>Trichy-ல ₹30,000 Salary Job!</strong></td>
+ <td>
+ <span class="tag tag-loc">Tier-2/3 City</span>
+ <span class="tag tag-salary">Salary-First</span>
+ </td>
+ <td class="num">—</td>
+ <td class="num">13</td>
+ <td class="num">—</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
 
-    renderDashboard("ALL");
-  </script>
+ <!-- TAB 4: GOOGLE SEARCH CONSOLE -->
+ <section id="tab-seo" class="tab-panel" role="tabpanel">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Google Search Console — <code>tamizhajobs.com</code></h2>
+ <p class="card-sub">Search type: Web (text) · 6-month view (Jun 17 – Dec 18, 2026); growth concentrated Oct – Dec 2026</p>
+ </div>
+ <span class="scope-badge live">Updated 18 Dec 2026</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Total Impressions</div>
+ <div class="m-val">50.2K</div>
+ <div class="m-sub"><span class="m-up">+20.5K (+69.0%)</span> vs. 29.7K</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Total Clicks</div>
+ <div class="m-val">1.81K</div>
+ <div class="m-sub"><span class="m-up">+730 (+67.6%)</span> vs. 1.08K</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Average CTR</div>
+ <div class="m-val">3.6%</div>
+ <div class="m-sub">Held steady at scale</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Average Position</div>
+ <div class="m-val">6.9</div>
+ <div class="m-sub">Page 1 avg. (prev. 6.6)</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Enhancements</div>
+ <div class="m-val">Active</div>
+ <div class="m-sub">Job Postings &amp; Breadcrumbs</div>
+ </div>
+ </div>
+ </div>
+
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Snapshot Comparison: 3-Month vs. 6-Month View</h2>
+ <p class="card-sub">Sustained CTR while impressions expanded sharply post mid-October</p>
+ </div>
+ </div>
+ <div class="chart-wrap">
+ <canvas id="gscCompareChart"></canvas>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">SEO Progression Table</h2>
+ <p class="card-sub">Verified Google Search Console snapshots</p>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>Metric</th>
+ <th class="num">Earlier 3-Mo</th>
+ <th class="num">Latest 6-Mo</th>
+ <th class="num">Change</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Total Impressions</td>
+ <td class="num">29,700</td>
+ <td class="num">50,200</td>
+ <td class="num" style="color: var(--emerald);">+69.0%</td>
+ </tr>
+ <tr>
+ <td>Total Clicks</td>
+ <td class="num">1,080</td>
+ <td class="num">1,810</td>
+ <td class="num" style="color: var(--emerald);">+67.6%</td>
+ </tr>
+ <tr>
+ <td>Average CTR</td>
+ <td class="num">3.6%</td>
+ <td class="num">3.6%</td>
+ <td class="num">0.0 pp</td>
+ </tr>
+ <tr>
+ <td>Average Position</td>
+ <td class="num">6.6</td>
+ <td class="num">6.9</td>
+ <td class="num">+0.3 pos</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ <div class="insight-box" style="margin-top: 1.1rem;">
+ <h4>Mid-October Inflection Point</h4>
+ Traffic remained nearly flat from June 17 through mid-October 2026 before lifting steeply to ~1.7K–1.75K daily impressions (~45–50 daily clicks) in late November, holding ~600–1,400 impressions/day into mid-December.
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- TAB 5: STRATEGY & METHODOLOGY -->
+ <section id="tab-strategy" class="tab-panel" role="tabpanel">
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Tamil / English Hook Cluster Framework</h2>
+ <p class="card-sub">Creative taxonomy used to classify short-form recruitment videos</p>
+ </div>
+ </div>
+ <div class="insight-grid" style="grid-template-columns: 1fr;">
+ <div class="insight-box orange">
+ <h4>Salary-First Hooks</h4>
+ Lead immediately with monthly pay ranges (e.g., <em>₹25K–₹43K</em>, <em>₹30,000</em>) to halt scrolling among active job seekers.
+ </div>
+ <div class="insight-box">
+ <h4>Location-Specific Hooks</h4>
+ Anchor titles to Chennai and high-intent Tier-2/3 Tamil Nadu cities (Kumbakonam, Trichy) to boost local shareability and search relevance.
+ </div>
+ <div class="insight-box emerald">
+ <h4>Perks &amp; Remote Work Hooks</h4>
+ Highlight <em>Work From Home</em>, food/accommodation perks, and immediate joining — driving the highest Shorts subscriber efficiency (4.68 subs/1K views).
+ </div>
+ <div class="insight-box" style="border-left-color: #6b21a8;">
+ <h4>Fresher / Qualification-Accessible Hooks</h4>
+ Call out low entry barriers (e.g., <em>10th Pass</em>, freshers welcome) to widen top-of-funnel reach across diverse applicant segments.
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Analytics Pipeline &amp; AI Production Stack</h2>
+ <p class="card-sub">Tools used across content operations &amp; reporting (Aug–Dec 2026)</p>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>Workflow Layer</th>
+ <th>Tools &amp; Technologies</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Data &amp; Dashboard</strong></td>
+ <td>Python (Pandas), HTML5/CSS3, JavaScript (Chart.js), Google Search Console CSV exports, GitHub Pages</td>
+ </tr>
+ <tr>
+ <td><strong>SEO &amp; Attribution</strong></td>
+ <td>Google Search Console (Web text, Job Postings &amp; Breadcrumbs schema), striking-distance query analysis (Positions 4–10)</td>
+ </tr>
+ <tr>
+ <td><strong>Social Distribution</strong></td>
+ <td>Instagram Reels &amp; Stories, Facebook Page, YouTube Shorts, Meta Business Suite</td>
+ </tr>
+ <tr>
+ <td><strong>AI Content Production</strong></td>
+ <td>ChatGPT, Claude, Canva, Gamma AI, Stitch AI, Google Vids, Google Flow, Google Veo, NotebookLM</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Data Hygiene, Windows &amp; Reconciliation Notes</h2>
+ <p class="card-sub">Explicit time-window boundaries maintained for accurate reporting</p>
+ </div>
+ </div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>Channel / Metric</th>
+ <th>Date Window</th>
+ <th>Source &amp; Caveat</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>App Sign-Ups (7,550)</td>
+ <td>Aug – Dec 2026</td>
+ <td>Reported total as of Dec 2026 (+1,007 vs. 6,543 Nov baseline; peak Oct 2026: 2,078 sign-ups).</td>
+ </tr>
+ <tr>
+ <td>Instagram (30D Dashboard)</td>
+ <td>Nov 18 – Dec 17, 2026</td>
+ <td>320,267 views; ~16,985 followers; +975 net gain. Ages 45+ (~15.9%) scrolled below capture.</td>
+ </tr>
+ <tr>
+ <td>Instagram (Campaign Baseline)</td>
+ <td>Aug – Nov 2026</td>
+ <td>1.67M+ views, 58K+ interactions, 11K profile visits, 623 bio-link taps.</td>
+ </tr>
+ <tr>
+ <td>Facebook (Baseline)</td>
+ <td>Aug – Nov 2026</td>
+ <td>1.3M views, 98% non-follower reach, 20K engagements, 6K followers, 64 DM inquiries (11× growth).</td>
+ </tr>
+ <tr>
+ <td>YouTube Shorts</td>
+ <td>365D view (ending Dec 17, 2026)</td>
+ <td>Active growth Aug–Dec 2026. Totals include co-views effective Nov 16, 2026; 2 days audience still processing.</td>
+ </tr>
+ <tr>
+ <td>Google Search Console</td>
+ <td>Jun 17 – Dec 18, 2026 (6 mo)</td>
+ <td>Web (text) property <code>tamizhajobs.com</code>. Growth concentrated mid-Oct to Dec 2026.</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+ </div>
+ </section>
+
+ </div>
+ </main>
+
+ <footer class="footer">
+ <div class="container">
+ Built by <strong>B.L Akash Narayan</strong> · B.Tech CSE (AI &amp; Data Science), SASTRA University ·
+ <a href="https://github.com/akashnarayan2509-lgtm/tamizha-jobs-marketing-analytics" target="_blank" rel="noopener">View Repository on GitHub</a> ·
+ <a href="https://www.linkedin.com/in/akash-narayan25/" target="_blank" rel="noopener">LinkedIn</a> ·
+ <a href="mailto:akashnarayan2509@gmail.com">akashnarayan2509@gmail.com</a>
+ <div style="margin-top: 0.35rem; font-size: 0.75rem;">
+ Metrics snapshot finalized 18 December 2026 following completion of Digital Marketing Internship at Jime Developers (Tamizha Jobs App).
+ </div>
+ </div>
+ </footer>
+
+ <script>
+ // Tab switching
+ const buttons = document.querySelectorAll('.tab-btn');
+ const panels = document.querySelectorAll('.tab-panel');
+ buttons.forEach(btn => {
+ btn.addEventListener('click', () => {
+ const target = btn.dataset.tab;
+ buttons.forEach(b => {
+ b.classList.toggle('active', b === btn);
+ b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+ });
+ panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+ // Resize charts cleanly inside newly visible tabs
+ setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+ });
+ });
+
+ // Chart.js global defaults
+ Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+ Chart.defaults.color = '#475569';
+ Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+ // 1. Cumulative Views by Platform
+ new Chart(document.getElementById('channelViewsChart'), {
+ type: 'bar',
+ data: {
+ labels: ['Instagram (Aug–Nov*)', 'Facebook (Aug–Nov)', 'YouTube Shorts (Dec)'],
+ datasets: [{
+ label: 'Views',
+ data: [1670000, 1300000, 135452],
+ backgroundColor: ['#e11d48', '#2563eb', '#dc2626'],
+ borderRadius: 8,
+ barThickness: 54
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { display: false },
+ tooltip: {
+ callbacks: {
+ label: ctx => ctx.parsed.y.toLocaleString() + ' views'
+ }
+ }
+ },
+ scales: {
+ y: {
+ beginAtZero: true,
+ grid: { color: '#e2e8f0' },
+ ticks: {
+ callback: v => v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (v / 1000).toFixed(0) + 'K'
+ }
+ },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+ // 2. Audience Mix Doughnut
+ new Chart(document.getElementById('audienceMixChart'), {
+ type: 'doughnut',
+ data: {
+ labels: ['Instagram (~16,985 · Dec)', 'Facebook (6,000 · Aug–Nov)', 'YouTube (+420 Subs · Dec)'],
+ datasets: [{
+ data: [16985, 6000, 420],
+ backgroundColor: ['#e11d48', '#2563eb', '#dc2626'],
+ borderWidth: 2,
+ borderColor: '#ffffff',
+ hoverOffset: 8
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: '60%',
+ plugins: {
+ legend: { position: 'bottom', labels: { padding: 14, font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => {
+ const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+ const pct = ((ctx.parsed / total) * 100).toFixed(1);
+ return `${ctx.label}: ${ctx.parsed.toLocaleString()} (${pct}%)`;
+ }
+ }
+ }
+ }
+ }
+ });
+
+ // 3. App Sign-Up Progression
+ new Chart(document.getElementById('signupGrowthChart'), {
+ type: 'bar',
+ data: {
+ labels: ['Oct 2026 Peak\n(Single Month)', 'Aug–Nov 2026\n(Cumulative)', 'Dec 2026 Update\n(Cumulative)'],
+ datasets: [{
+ label: 'App Sign-Ups',
+ data: [2078, 6543, 7550],
+ backgroundColor: ['#f59e0b', '#0f4c5c', '#059669'],
+ borderRadius: 8,
+ barThickness: 56
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { display: false },
+ tooltip: {
+ callbacks: {
+ label: ctx => ctx.parsed.y.toLocaleString() + ' app sign-ups'
+ }
+ }
+ },
+ scales: {
+ y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+ // 4. Instagram Follower vs Non-Follower Doughnut
+ new Chart(document.getElementById('igReachSplitChart'), {
+ type: 'doughnut',
+ data: {
+ labels: ['Non-Followers (253,829)', 'Followers (66,013)'],
+ datasets: [{
+ data: [253829, 66013],
+ backgroundColor: ['#0f4c5c', '#e36414'],
+ borderWidth: 2,
+ borderColor: '#ffffff'
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: '58%',
+ plugins: {
+ legend: { position: 'right', labels: { font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => `${ctx.parsed.toLocaleString()} views (${((ctx.parsed / 319842) * 100).toFixed(1)}%)`
+ }
+ }
+ }
+ }
+ });
+
+ // 5. Instagram Age Distribution
+ new Chart(document.getElementById('igAgeChart'), {
+ type: 'bar',
+ data: {
+ labels: ['13–17', '18–24', '25–34', '35–44', '45+ (implied)'],
+ datasets: [{
+ label: 'Audience %',
+ data: [0.4, 10.6, 40.3, 32.8, 15.9],
+ backgroundColor: ['#94a3b8', '#60a5fa', '#0f4c5c', '#14b8a6', '#cbd5e1'],
+ borderRadius: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { display: false },
+ tooltip: { callbacks: { label: ctx => ctx.parsed.y.toFixed(1) + '%' } }
+ },
+ scales: {
+ y: {
+ beginAtZero: true,
+ max: 45,
+ grid: { color: '#e2e8f0' },
+ ticks: { callback: v => v + '%' }
+ },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+ // 6. YouTube Top 4 Dual Axis: Views vs Subs/1K Views
+ new Chart(document.getElementById('ytCompareChart'), {
+ type: 'bar',
+ data: {
+ labels: [
+ 'Chennai Data Entry\n(₹25K–₹43K)',
+ 'Chennai ₹30K\n(+ Food)',
+ 'Chennai Work\nFrom Home',
+ '10th Pass Chennai\nTelecalling'
+ ],
+ datasets: [
+ {
+ label: 'Total Views',
+ data: [46600, 9300, 7900, 7300],
+ backgroundColor: 'rgba(15, 76, 92, 0.85)',
+ borderRadius: 7,
+ yAxisID: 'y'
+ },
+ {
+ label: 'Subs per 1K Views',
+ data: [2.47, 3.55, 4.68, 3.56],
+ type: 'line',
+ borderColor: '#e36414',
+ backgroundColor: '#e36414',
+ borderWidth: 3,
+ pointRadius: 6,
+ pointHoverRadius: 8,
+ tension: 0.25,
+ yAxisID: 'y1'
+ }
+ ]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ interaction: { mode: 'index', intersect: false },
+ plugins: {
+ legend: { position: 'top' }
+ },
+ scales: {
+ y: {
+ type: 'linear',
+ position: 'left',
+ beginAtZero: true,
+ title: { display: true, text: 'Shorts Views' },
+ grid: { color: '#e2e8f0' },
+ ticks: { callback: v => (v / 1000).toFixed(0) + 'K' }
+ },
+ y1: {
+ type: 'linear',
+ position: 'right',
+ beginAtZero: true,
+ max: 6,
+ title: { display: true, text: 'Subs / 1K Views' },
+ grid: { drawOnChartArea: false }
+ },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+ // 7. GSC 3-Mo vs 6-Mo Comparison
+ new Chart(document.getElementById('gscCompareChart'), {
+ type: 'bar',
+ data: {
+ labels: ['Impressions (K)', 'Clicks (×100)'],
+ datasets: [
+ {
+ label: 'Earlier 3-Mo Snapshot',
+ data: [29.7, 10.8],
+ backgroundColor: '#94a3b8',
+ borderRadius: 6
+ },
+ {
+ label: 'Latest 6-Mo View (Dec 18, 2026)',
+ data: [50.2, 18.1],
+ backgroundColor: '#059669',
+ borderRadius: 6
+ }
+ ]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { position: 'top' },
+ tooltip: {
+ callbacks: {
+ label: ctx => {
+ if (ctx.dataIndex === 0) return `${ctx.dataset.label}: ${ctx.parsed.y}K impressions`;
+ return `${ctx.dataset.label}: ${(ctx.parsed.y * 100).toLocaleString()} clicks`;
+ }
+ }
+ }
+ },
+ scales: {
+ y: { beginAtZero: true, grid: { color: '#e2e8f0' } },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+ </script>
 </body>
 </html>
