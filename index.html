@@ -328,7 +328,25 @@
  margin-top: 0.1rem;
  }
  .m-up { color: var(--emerald); font-weight: 600; }
- .m-down { color: var(--rose); font-weight: 600; }
+ .m-down { color: var(--ink-muted); font-weight: 600; }
+ .inline-link-btn {
+ appearance: none;
+ border: 1px solid var(--border);
+ background: var(--surface-alt);
+ color: var(--primary);
+ font-family: inherit;
+ font-size: 0.72rem;
+ font-weight: 600;
+ padding: 0.22rem 0.6rem;
+ border-radius: 6px;
+ cursor: pointer;
+ transition: background 0.15s ease, border-color 0.15s ease;
+ white-space: nowrap;
+ }
+ .inline-link-btn:hover {
+ background: var(--primary-light);
+ border-color: #99cbd3;
+ }
 
  /* Tables */
  .table-wrap { overflow-x: auto; }
@@ -491,7 +509,7 @@
  <div class="kpi-card" style="--card-accent: #2563eb;">
  <div class="kpi-label">Combined Followers &amp; Subs</div>
  <div class="kpi-value">23.4K+</div>
- <span class="kpi-delta delta-up">↑ IG ~16,985 · YT +420</span>
+ <span class="kpi-delta delta-up">↑ IG 16,986 · YT +420</span>
  <div class="kpi-note">Incl. FB 6K (Aug–Nov 2026 baseline)</div>
  </div>
  <div class="kpi-card" style="--card-accent: #059669;">
@@ -505,7 +523,8 @@
  <!-- INTERACTIVE NAVIGATION TABS -->
  <div class="tab-bar" role="tablist" aria-label="Analytics sections">
  <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
- <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram">Instagram (30D)</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram">Instagram (90D / 30D)</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="facebook">Facebook (90D / 30D)</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="youtube">YouTube Shorts</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="seo">Search Console (SEO)</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="strategy">Hook Strategy &amp; Notes</button>
@@ -561,7 +580,10 @@
  <h2 class="card-title">Facebook Baseline Snapshot</h2>
  <p class="card-sub">Jime Developers campaign baseline (Aug – Nov 2026)</p>
  </div>
+ <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
  <span class="scope-badge baseline">Aug–Nov 2026 Baseline</span>
+ <button type="button" class="inline-link-btn" data-jump-tab="facebook">Open Facebook tab →</button>
+ </div>
  </div>
  <div class="mini-stats">
  <div class="mini-stat">
@@ -591,8 +613,7 @@
  </div>
  </div>
  <p class="kpi-note">
- Note: Facebook metrics represent the Aug–Nov 2026 campaign baseline recorded prior to final Dec 2026 handover.
- Instagram 4-month baseline recorded 1.67M+ views, 58K+ interactions, 11K profile visits, and 623 bio-link taps.
+ Verified Meta Insights (90D Sep–Nov 2026: <strong>1.3M views</strong>, <strong>951K viewers</strong>, <strong>556K 3s views</strong>; 30D Business Dashboard: <strong>406,101 views</strong>, <strong>1,543 follows</strong>, <strong>64 DM inquiries</strong>). Instagram Aug–Nov baseline: 1.67M+ views, 58K+ interactions, 11K profile visits, 623 bio-link taps.
  </p>
  </div>
  </div>
@@ -607,7 +628,7 @@
  <div class="insight-grid">
  <div class="insight-box">
  <h4>Discovery-First Growth Engine</h4>
- 79.3% of Instagram 30-day views (253,829) and 98% of Facebook baseline reach came from non-followers, confirming strong top-of-funnel Tamil job-seeker discovery.
+ 79.5% of Instagram 90-day views (967,440) and 98% of Facebook 90-day reach came from non-followers, while returning Instagram follower views jumped +104.0%.
  </div>
  <div class="insight-box orange">
  <h4>Search Visibility Acceleration</h4>
@@ -626,46 +647,89 @@
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">Instagram Performance Dashboard</h2>
- <p class="card-sub">30-day snapshot: Nov 18 – Dec 17, 2026 (prior period baseline: Nov 17)</p>
+ <h2 class="card-title">Instagram Performance Dashboard (Last 90 Days)</h2>
+ <p class="card-sub">90-day snapshot: Sep 19 – Dec 17, 2026 (prior period baseline: Sep 18)</p>
  </div>
- <span class="scope-badge live">Nov 18 – Dec 17, 2026</span>
+ <span class="scope-badge live">Last 90 Days · Sep 19 – Dec 17, 2026</span>
  </div>
  <div class="mini-stats">
  <div class="mini-stat">
- <div class="m-label">Total Views</div>
+ <div class="m-label">Total Views (90D)</div>
+ <div class="m-val">1,216,505</div>
+ <div class="m-sub"><span class="m-down">-30.3%</span> vs. Sep 18</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Unique Viewers (90D)</div>
+ <div class="m-val">538,306</div>
+ <div class="m-sub"><span class="m-down">-44.7%</span> · 2.26 views/viewer</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Non-Follower Views</div>
+ <div class="m-val">967,440</div>
+ <div class="m-sub">79.5% share · <span class="m-down">-40.2%</span></div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Follower Views</div>
+ <div class="m-val">244,393</div>
+ <div class="m-sub">20.1% share · <span class="m-up">+104.0%</span></div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Total Followers</div>
+ <div class="m-val">16,986</div>
+ <div class="m-sub"><span class="m-up">+41.1%</span> from ~12.0K</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Net Follower Gain</div>
+ <div class="m-val">+4,949</div>
+ <div class="m-sub">+6,001 follows · 82.5% retained</div>
+ </div>
+ </div>
+ <div class="insight-box" style="margin: 0 0 0.9rem; background: var(--surface-alt); border-left-color: var(--emerald);">
+ <strong>Audience compounding &amp; retention (90D):</strong> Followers climbed <strong>+41.1%</strong> from ~12.0K on Sep 18 to <strong>16,986</strong> on Dec 17 (+4,949 net followers at <strong>82.5%</strong> retention), while returning follower views more than doubled (<strong>+104.0%</strong> to 244,393). The -30.3% total-views delta reflects comparing against an earlier pre-Sep 19 viral surge; daily views still peaked near <strong>52K</strong> both in late September and mid-December.
+ </div>
+ <p class="kpi-note">
+ Cumulative Aug–Nov 2026 Instagram campaign baseline: <strong>1.67M+ views</strong>, <strong>58K+ interactions</strong>,
+ <strong>11K profile visits</strong>, and <strong>623 bio-link taps</strong>.
+ </p>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">30-Day Recent Snapshot</h2>
+ <p class="card-sub">Nov 18 – Dec 17, 2026 (prior period baseline: Nov 17) · 26.3% of 90-day views</p>
+ </div>
+ <span class="scope-badge baseline">30D · Nov 18 – Dec 17, 2026</span>
+ </div>
+ <div class="mini-stats" style="margin-bottom: 0.75rem;">
+ <div class="mini-stat">
+ <div class="m-label">30D Views</div>
  <div class="m-val">320,267</div>
  <div class="m-sub"><span class="m-down">-1.0%</span> vs. Nov 17</div>
  </div>
  <div class="mini-stat">
- <div class="m-label">Unique Viewers</div>
+ <div class="m-label">30D Unique Viewers</div>
  <div class="m-val">158,458</div>
  <div class="m-sub"><span class="m-down">-13.1%</span> · 2.02 views/viewer</div>
  </div>
  <div class="mini-stat">
- <div class="m-label">Non-Follower Views</div>
+ <div class="m-label">30D Non-Follower</div>
  <div class="m-val">253,829</div>
  <div class="m-sub">79.3% share · <span class="m-down">-4.1%</span></div>
  </div>
  <div class="mini-stat">
- <div class="m-label">Follower Views</div>
+ <div class="m-label">30D Follower Views</div>
  <div class="m-val">66,013</div>
  <div class="m-sub">20.6% share · <span class="m-up">+13.1%</span></div>
  </div>
  <div class="mini-stat">
- <div class="m-label">Total Followers</div>
- <div class="m-val">~16,985</div>
- <div class="m-sub">Up from ~16.0K (+~6.1%)</div>
- </div>
- <div class="mini-stat">
- <div class="m-label">Net Follower Gain</div>
+ <div class="m-label">30D Net Followers</div>
  <div class="m-val">+975</div>
  <div class="m-sub">+1,290 follows · 75.6% retained</div>
  </div>
  </div>
  <p class="kpi-note">
- Cumulative Aug–Nov 2026 Instagram campaign baseline: <strong>1.67M+ views</strong>, <strong>58K+ interactions</strong>,
- <strong>11K profile visits</strong>, and <strong>623 bio-link taps</strong>. Daily views spiked to nearly <strong>52K</strong> just before Dec 17, 2026.
+ Cold discovery cooled slightly in the final 30 days (-4.1% non-follower views), offset by <strong>+13.1%</strong> returning follower views and <strong>+975</strong> net new followers, keeping 30-day views nearly flat (-1.0%).
  </p>
  </div>
 
@@ -673,22 +737,23 @@
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">Views by Content Format</h2>
- <p class="card-sub">Reels dominated 30-day reach (~94.3% of total views)</p>
+ <h2 class="card-title">Views by Content Format (90D)</h2>
+ <p class="card-sub">Reels drove ~90.4%+ of 90-day reach (~1.1M of 1.22M total views)</p>
  </div>
+ <span class="scope-badge live">Sep 19 – Dec 17</span>
  </div>
  <div style="margin-top: 0.75rem;">
  <div class="bar-row">
- <div class="bar-top"><span>Reels</span><span>~302,000 (94.3%)</span></div>
- <div class="bar-track"><div class="bar-fill" style="width: 94.3%; background: #e11d48;"></div></div>
+ <div class="bar-top"><span>Reels</span><span>1.1M (~90.4%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 90.4%; background: #e11d48;"></div></div>
  </div>
  <div class="bar-row">
- <div class="bar-top"><span>Stories</span><span>~6,900 (2.2%)</span></div>
+ <div class="bar-top"><span>Stories</span><span>21K (1.7%)</span></div>
  <div class="bar-track"><div class="bar-fill" style="width: 4.5%; background: #f59e0b;"></div></div>
  </div>
  <div class="bar-row">
- <div class="bar-top"><span>Static Posts</span><span>507 (0.16%)</span></div>
- <div class="bar-track"><div class="bar-fill" style="width: 1.5%; background: #0f4c5c;"></div></div>
+ <div class="bar-top"><span>Static Posts</span><span>17K (1.4%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 3.5%; background: #0f4c5c;"></div></div>
  </div>
  <div class="bar-row">
  <div class="bar-top"><span>Live Videos</span><span>0 (0.0%)</span></div>
@@ -696,18 +761,21 @@
  </div>
  </div>
  <div style="margin-top: 1.4rem;">
- <h3 style="font-size: 0.9rem; margin-bottom: 0.65rem;">Audience Split: Follower vs. Non-Follower</h3>
+ <h3 style="font-size: 0.9rem; margin-bottom: 0.65rem;">90D Audience Split: Non-Follower vs. Follower</h3>
  <div class="chart-wrap" style="height: 195px;">
  <canvas id="igReachSplitChart"></canvas>
  </div>
  </div>
+ <p class="kpi-note" style="margin-top: 0.6rem;">
+ Format bars reflect Instagram's rounded display (1.1M Reels + 21K Stories + 17K Posts vs. 1,216,505 exact views).
+ </p>
  </div>
 
  <div class="card">
  <div class="card-header">
  <div>
  <h2 class="card-title">Audience Demographics (Age &amp; Gender)</h2>
- <p class="card-sub">73.1% of visible audience falls in core 25–44 working age</p>
+ <p class="card-sub">73.1% of visible audience falls in core 25–44 working age (16,986 followers)</p>
  </div>
  </div>
  <div class="chart-wrap" style="height: 220px; margin-bottom: 1rem;">
@@ -727,19 +795,197 @@
  </div>
  <p class="kpi-note" style="margin-top: 0.65rem;">
  Visible age brackets (13–44) sum to 84.1%; the remaining ~15.9% represents ages 45+ scrolled below the mobile viewport capture.
- Minor rounding gap (~10.9K) between rounded format bars and 320,267 total views reflects Instagram's internal dashboard rounding.
+ Follower growth tracked steadily from ~12.0K (Sep 19) through ~15.2K (Nov 3) to 16,986 (Dec 17).
  </p>
  </div>
  </div>
  </section>
 
- <!-- TAB 3: YOUTUBE SHORTS -->
+ <!-- TAB 3: FACEBOOK -->
+ <section id="tab-facebook" class="tab-panel" role="tabpanel">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Facebook Performance Dashboard (Last 90 Days)</h2>
+ <p class="card-sub">Meta Analytics 90-day view: Sep 2 – Nov 30, 2026 · Driven by +214% increase in connected views</p>
+ </div>
+ <span class="scope-badge live">Last 90 Days · Sep–Nov 2026</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Total Views</div>
+ <div class="m-val">1.3M</div>
+ <div class="m-sub"><span class="m-up">↑ 5K%</span> · 41.9% of total</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Unique Viewers</div>
+ <div class="m-val">951K</div>
+ <div class="m-sub">1.37 views / viewer</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">3-Second Views</div>
+ <div class="m-val">556K</div>
+ <div class="m-sub">42.8% hook retention</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Total Engagement</div>
+ <div class="m-val">20K</div>
+ <div class="m-sub"><span class="m-up">↑ 9K%</span> · 15.4 / 1K views</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Non-Follower Reach</div>
+ <div class="m-val">98%</div>
+ <div class="m-sub">Reels &amp; overall viewers</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Audience</div>
+ <div class="m-val">6,000</div>
+ <div class="m-sub"><span class="m-up">↑ 8K%</span> · 25.6% share</div>
+ </div>
+ </div>
+ <p class="kpi-note">
+ Engagement peaked above <strong>10K/day</strong> during an early-September viral Reel spike and built steady momentum again after Nov 10. All video views came from sub-60-second Reels (0 one-minute views).
+ </p>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">30-Day Business Dashboard Acceleration</h2>
+ <p class="card-sub">Meta Business Suite 30-day momentum snapshot (Tamizha Jobs · 6K followers)</p>
+ </div>
+ <span class="scope-badge live">30-Day Snapshot</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">30D Views</div>
+ <div class="m-val">406,101</div>
+ <div class="m-sub"><span class="m-up">↑ 297%</span> vs. prior 30d</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">30D Engagement</div>
+ <div class="m-val">6,900</div>
+ <div class="m-sub"><span class="m-up">↑ 460%</span> · 1.70% rate</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">30D New Follows</div>
+ <div class="m-val">1,543</div>
+ <div class="m-sub"><span class="m-up">↑ 25×</span> · 3.80 / 1K views</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Messaging Leads</div>
+ <div class="m-val">64</div>
+ <div class="m-sub"><span class="m-up">↑ 11×</span> conversations started</div>
+ </div>
+ </div>
+ <div class="insight-box emerald" style="margin-bottom: 0;">
+ <h4>Featured High-Performing Post (Salary + Perks Hook)</h4>
+ <strong>Warden Job — ₹18,000–₹20,000/month + Free Accommodation</strong> (<em>இலவச தங்குமிடம்</em>) reached <strong>18,473 views</strong> (<span class="m-up">↑ 991%</span> vs. typical post), ranking <strong>#3 of the last 10 posts</strong> — confirming that salary-plus-perk hooks convert equally well on Facebook.
+ </div>
+ </div>
+
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Views Breakdown &amp; Viewer Type (90D)</h2>
+ <p class="card-sub">42.8% of total views held past 3 seconds; 98% came from non-followers</p>
+ </div>
+ </div>
+ <div style="margin-top: 0.75rem;">
+ <div class="bar-row">
+ <div class="bar-top"><span>Total Views</span><span>1,300,000 (100%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 100%; background: #2563eb;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Unique Viewers</span><span>951,000 (73.2%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 73.2%; background: #0f4c5c;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>3-Second Views</span><span>556,000 (42.8%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 42.8%; background: #14b8a6;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>1-Minute Views (&lt;60s Reels)</span><span>0 (0.0%)</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 0%; background: #94a3b8;"></div></div>
+ </div>
+ </div>
+ <div style="margin-top: 1.4rem;">
+ <h3 style="font-size: 0.9rem; margin-bottom: 0.65rem;">Viewer Split: Non-Follower vs. Follower (All &amp; Reels)</h3>
+ <div class="chart-wrap" style="height: 195px;">
+ <canvas id="fbReachSplitChart"></canvas>
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Engagement Breakdown &amp; Reel Audience (90D)</h2>
+ <p class="card-sub">Reactions led public interactions; 91.3% of Reel engagements came from non-followers</p>
+ </div>
+ </div>
+ <div style="margin-top: 0.75rem;">
+ <div class="bar-row">
+ <div class="bar-top"><span>Reactions</span><span>12,000</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 92%; background: #2563eb;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Shares</span><span>595</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 8%; background: #e36414;"></div></div>
+ </div>
+ <div class="bar-row">
+ <div class="bar-top"><span>Comments &amp; Replies</span><span>424</span></div>
+ <div class="bar-track"><div class="bar-fill" style="width: 6%; background: #059669;"></div></div>
+ </div>
+ </div>
+ <div style="margin-top: 1.4rem;">
+ <h3 style="font-size: 0.9rem; margin-bottom: 0.65rem;">Reel Engagements: Non-Follower vs. Follower (13,126)</h3>
+ <div class="chart-wrap" style="height: 195px;">
+ <canvas id="fbReelEngChart"></canvas>
+ </div>
+ </div>
+ <p class="kpi-note" style="margin-top: 0.65rem;">
+ Meta's 20K total Engagement includes link clicks and other actions beyond public Reactions (12K), Shares (595), and Comments (424). Reels generated nearly all format engagement (11,982 non-follower + 1,144 follower) vs. minimal Story/Photo activity.
+ </p>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Facebook Share of Cross-Platform Campaign</h2>
+ <p class="card-sub">Share of total views (~3.11M+) vs. combined followers &amp; subs (23.4K+)</p>
+ </div>
+ <span class="scope-badge baseline">Mixed Window</span>
+ </div>
+ <div class="chart-wrap short" style="margin-bottom: 1.25rem;">
+ <canvas id="fbPlatformShareChart"></canvas>
+ </div>
+ <div class="insight-grid">
+ <div class="insight-box">
+ <h4>Widest Cold-Discovery Engine</h4>
+ Reaching <strong>951K unique viewers</strong> at <strong>98% non-follower reach</strong> made Facebook the strongest top-of-funnel discovery channel across Tamil Nadu — outpacing Instagram's 79.3% non-follower share.
+ </div>
+ <div class="insight-box orange">
+ <h4>Strong Hook Retention on Reels</h4>
+ <strong>556K three-second views</strong> (42.8% of total views) and <strong>11,982 non-follower Reel engagements</strong> (91.3%) show Tamil salary-and-city hooks stopped cold scrollers rather than generating passive impressions.
+ </div>
+ <div class="insight-box emerald">
+ <h4>Compounding 30-Day Conversion</h4>
+ In the 30-day window alone, views jumped <strong>+297%</strong> (406,101), engagement rose <strong>+460%</strong> (6,900), follows surged <strong>25×</strong> (1,543), and direct candidate DMs climbed <strong>11×</strong> (64).
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- TAB 4: YOUTUBE SHORTS -->
  <section id="tab-youtube" class="tab-panel" role="tabpanel">
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">YouTube Shorts Analytics</h2>
- <p class="card-sub">365-day YouTube Studio view ending Dec 17, 2026 (all active growth: late Aug – Dec 2026)</p>
+ <h2 class="card-title">YouTube Shorts Analytics (Latest 365D View)</h2>
+ <p class="card-sub">YouTube Studio cumulative view ending Dec 17, 2026 (all active growth: late Aug – Dec 2026)</p>
  </div>
  <span class="scope-badge live">Late Aug – Dec 17, 2026</span>
  </div>
@@ -747,7 +993,7 @@
  <div class="mini-stat">
  <div class="m-label">Shorts Views</div>
  <div class="m-val">135,452</div>
- <div class="m-sub">Up from 120.5K+ earlier</div>
+ <div class="m-sub">Up from 120.5K (Dec 1)</div>
  </div>
  <div class="mini-stat">
  <div class="m-label">Engaged Views</div>
@@ -771,18 +1017,65 @@
  </div>
  </div>
  <p class="kpi-note">
- Data notes: YouTube notes that Shorts view totals include co-views effective Nov 16, 2026; the 28-day Monthly Audience figure had 2 days still processing at snapshot capture.
+ Data notes: YouTube notes that Shorts views and watch time include co-viewing effective Nov 16, 2026; the Dec 17 28-day Monthly Audience figure had 2 days still processing at snapshot capture.
  </p>
  </div>
 
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">Top 4 Shorts: Reach vs. Subscriber Conversion Efficiency</h2>
- <p class="card-sub">Comparing raw views (bars) against subscribers gained per 1,000 views (line)</p>
+ <h2 class="card-title">90-Day Growth Velocity &amp; Interaction Depth</h2>
+ <p class="card-sub">YouTube Studio 90D window (Sep 1 – Nov 29, 2026) + Dec 1 All-Time interaction snapshot</p>
+ </div>
+ <span class="scope-badge baseline">90D: Sep 1 – Nov 29 · Dec 1 All-Time</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Watch Time (90D)</div>
+ <div class="m-val">253.9 hrs</div>
+ <div class="m-sub">~19.8s / engaged view</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Shorts Likes (90D)</div>
+ <div class="m-val">1,102</div>
+ <div class="m-sub"><span class="m-up">↑ 1,024%</span> · 1.2K all-time</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Engaged Views (90D)</div>
+ <div class="m-val">46,122</div>
+ <div class="m-sub"><span class="m-up">↑ 992%</span> · ~2.7K Oct 30 peak</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Subscribers (90D)</div>
+ <div class="m-val">+347</div>
+ <div class="m-sub"><span class="m-up">↑ 1,345%</span> · 374 total (Dec 1)</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Shares (Dec 1)</div>
+ <div class="m-val">679</div>
+ <div class="m-sub">5.63 shares / 1K views</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Comments (Dec 1)</div>
+ <div class="m-val">75</div>
+ <div class="m-sub">8,155 Nov 29 monthly aud.</div>
  </div>
  </div>
- <div class="chart-wrap tall">
+ <p class="kpi-note">
+ Across Sep 1 – Nov 29, daily watch time spiked to ~17 hrs/day, engaged views hit ~2.7K/day, and likes peaked at ~40/day around <strong>Oct 30</strong> alongside a <strong>~15.3K</strong> monthly audience high. All-time Dec 1 snapshot recorded <strong>120.5K views</strong>, <strong>1.2K likes</strong>, <strong>679 shares</strong>, <strong>75 comments</strong>, and <strong>4.0K views</strong> in the last 7 days (Nov 24 – Dec 1), including the Coimbatore Factory Workers Short (<strong>2.1K views</strong>, 15 likes).
+ </p>
+ </div>
+
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Top 4 Shorts: Reach vs. Sub Efficiency</h2>
+ <p class="card-sub">Dec 17 cumulative views (bars) vs. subs per 1K views (line)</p>
+ </div>
+ <span class="scope-badge live">Dec 17, 2026</span>
+ </div>
+ <div class="chart-wrap">
  <canvas id="ytCompareChart"></canvas>
  </div>
  </div>
@@ -790,8 +1083,22 @@
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">Top 6 Shorts Leaderboard &amp; Hook Cluster Tags</h2>
- <p class="card-sub">Top 4 Shorts generated 71.1K views (52.5%) and 211 subs (50.2%); top 6 drove 238 subs (56.7%)</p>
+ <h2 class="card-title">Top 4 Shorts: Watch Time &amp; Likes (90D)</h2>
+ <p class="card-sub">Watch hours (bars) vs. likes (line) — 53.1% of watch time &amp; 51.3% of likes</p>
+ </div>
+ <span class="scope-badge baseline">Sep 1 – Nov 29</span>
+ </div>
+ <div class="chart-wrap">
+ <canvas id="ytDepthChart"></canvas>
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Top Shorts Leaderboard &amp; Hook Cluster Tags</h2>
+ <p class="card-sub">Top 4 Shorts drove 71.1K views (52.5%), 211 subs (50.2%) by Dec 17, plus 134.9 hrs (53.1%) &amp; 565 likes (51.3%) in 90D</p>
  </div>
  </div>
  <div class="table-wrap">
@@ -801,9 +1108,11 @@
  <th>#</th>
  <th>Short Title (Tamil / English)</th>
  <th>Hook Clusters</th>
- <th class="num">Views</th>
- <th class="num">Subs</th>
- <th class="num">Subs / 1K Views</th>
+ <th class="num">Views (Dec 17)</th>
+ <th class="num">Subs (Dec 17)</th>
+ <th class="num">Subs / 1K</th>
+ <th class="num">Watch Hrs (90D)</th>
+ <th class="num">Likes (90D)</th>
  </tr>
  </thead>
  <tbody>
@@ -817,6 +1126,8 @@
  <td class="num">46,600</td>
  <td class="num">115</td>
  <td class="num">2.47</td>
+ <td class="num">80.0</td>
+ <td class="num">378</td>
  </tr>
  <tr>
  <td>2</td>
@@ -829,6 +1140,8 @@
  <td class="num">9,300</td>
  <td class="num">33</td>
  <td class="num">3.55</td>
+ <td class="num">26.0</td>
+ <td class="num">65</td>
  </tr>
  <tr>
  <td>3</td>
@@ -841,6 +1154,8 @@
  <td class="num">7,900</td>
  <td class="num">37</td>
  <td class="num" style="color: var(--emerald);">4.68 ★</td>
+ <td class="num">15.8</td>
+ <td class="num">63</td>
  </tr>
  <tr>
  <td>4</td>
@@ -852,6 +1167,8 @@
  <td class="num">7,300</td>
  <td class="num">26</td>
  <td class="num">3.56</td>
+ <td class="num">13.1</td>
+ <td class="num">59</td>
  </tr>
  <tr>
  <td>5</td>
@@ -862,6 +1179,8 @@
  </td>
  <td class="num">—</td>
  <td class="num">14</td>
+ <td class="num">—</td>
+ <td class="num">—</td>
  <td class="num">—</td>
  </tr>
  <tr>
@@ -874,14 +1193,31 @@
  <td class="num">—</td>
  <td class="num">13</td>
  <td class="num">—</td>
+ <td class="num">—</td>
+ <td class="num">—</td>
+ </tr>
+ <tr>
+ <td>7</td>
+ <td><strong>Kumbakonam-ல இப்படியொரு Office Job!...</strong></td>
+ <td>
+ <span class="tag tag-loc">Tier-2/3 City</span>
+ </td>
+ <td class="num">—</td>
+ <td class="num">—</td>
+ <td class="num">—</td>
+ <td class="num">—</td>
+ <td class="num">31</td>
  </tr>
  </tbody>
  </table>
  </div>
+ <p class="kpi-note" style="margin-top: 0.75rem;">
+ 90D subscriber gains (Sep 1 – Nov 29) for the top 5 Shorts were 86, 32, 32, 19, and 12 (Kumbakonam ₹13K), scaling to the Dec 17 cumulative totals above.
+ </p>
  </div>
  </section>
 
- <!-- TAB 4: GOOGLE SEARCH CONSOLE -->
+ <!-- TAB 5: GOOGLE SEARCH CONSOLE -->
  <section id="tab-seo" class="tab-panel" role="tabpanel">
  <div class="card">
  <div class="card-header">
@@ -986,7 +1322,7 @@
  </div>
  </section>
 
- <!-- TAB 5: STRATEGY & METHODOLOGY -->
+ <!-- TAB 6: STRATEGY & METHODOLOGY -->
  <section id="tab-strategy" class="tab-panel" role="tabpanel">
  <div class="grid-2">
  <div class="card">
@@ -1077,9 +1413,9 @@
  <td>Reported total as of Dec 2026 (+1,007 vs. 6,543 Nov baseline; peak Oct 2026: 2,078 sign-ups).</td>
  </tr>
  <tr>
- <td>Instagram (30D Dashboard)</td>
- <td>Nov 18 – Dec 17, 2026</td>
- <td>320,267 views; ~16,985 followers; +975 net gain. Ages 45+ (~15.9%) scrolled below capture.</td>
+ <td>Instagram (90D &amp; 30D Dashboard)</td>
+ <td>Sep 19 – Dec 17, 2026 (90D) + 30D</td>
+ <td>90D: 1,216,505 views (-30.3% vs. Sep 18), 538,306 viewers, 967,440 non-follower views, 244,393 follower views (+104.0%), 16,986 followers (+41.1%), +4,949 net gain (+6,001 follows, 82.5% retained), Reels 1.1M / Stories 21K / Posts 17K. 30D (Nov 18–Dec 17): 320,267 views, +975 net followers. Ages 45+ (~15.9%) scrolled below capture.</td>
  </tr>
  <tr>
  <td>Instagram (Campaign Baseline)</td>
@@ -1087,14 +1423,14 @@
  <td>1.67M+ views, 58K+ interactions, 11K profile visits, 623 bio-link taps.</td>
  </tr>
  <tr>
- <td>Facebook (Baseline)</td>
- <td>Aug – Nov 2026</td>
- <td>1.3M views, 98% non-follower reach, 20K engagements, 6K followers, 64 DM inquiries (11× growth).</td>
+ <td>Facebook (90D &amp; 30D Insights)</td>
+ <td>Sep 2 – Nov 30, 2026 (90D) + 30D</td>
+ <td>90D: 1.3M views, 951K viewers, 556K 3s views, 98% non-follower reach, 20K engagements (12K reactions, 595 shares, 424 comments), 6K followers. 30D: 406,101 views (+297%), 6,900 engagements (+460%), 1,543 follows (25×), 64 DM inquiries (11×).</td>
  </tr>
  <tr>
  <td>YouTube Shorts</td>
- <td>365D view (ending Dec 17, 2026)</td>
- <td>Active growth Aug–Dec 2026. Totals include co-views effective Nov 16, 2026; 2 days audience still processing.</td>
+ <td>365D (Dec 17) + 90D (Sep 1 – Nov 29) + Dec 1</td>
+ <td>Dec 17 cumulative: 135,452 views, 57,245 engaged views, +420 subs. 90D depth: 253.9 watch hrs, 1,102 likes (+1,024%), 46,122 engaged views (+992%), +347 subs (+1,345%). Dec 1 all-time: 1.2K likes, 679 shares, 75 comments. Views &amp; watch time include co-viewing effective Nov 16, 2026.</td>
  </tr>
  <tr>
  <td>Google Search Console</td>
@@ -1136,6 +1472,18 @@
  panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
  // Resize charts cleanly inside newly visible tabs
  setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+ });
+ });
+ // Quick jump links between tabs (e.g., Overview -> Facebook tab)
+ document.querySelectorAll('[data-jump-tab]').forEach(el => {
+ el.addEventListener('click', () => {
+ const target = el.dataset.jumpTab;
+ const btn = document.querySelector(`.tab-btn[data-tab="${target}"]`);
+ if (btn) {
+ btn.click();
+ const tabBar = document.querySelector('.tab-bar');
+ if (tabBar) tabBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ }
  });
  });
 
@@ -1185,9 +1533,9 @@
  new Chart(document.getElementById('audienceMixChart'), {
  type: 'doughnut',
  data: {
- labels: ['Instagram (~16,985 · Dec)', 'Facebook (6,000 · Aug–Nov)', 'YouTube (+420 Subs · Dec)'],
+ labels: ['Instagram (16,986 · Dec)', 'Facebook (6,000 · Aug–Nov)', 'YouTube (+420 Subs · Dec)'],
  datasets: [{
- data: [16985, 6000, 420],
+ data: [16986, 6000, 420],
  backgroundColor: ['#e11d48', '#2563eb', '#dc2626'],
  borderWidth: 2,
  borderColor: '#ffffff',
@@ -1244,13 +1592,13 @@
  }
  });
 
- // 4. Instagram Follower vs Non-Follower Doughnut
+ // 4. Instagram 90D Follower vs Non-Follower Doughnut
  new Chart(document.getElementById('igReachSplitChart'), {
  type: 'doughnut',
  data: {
- labels: ['Non-Followers (253,829)', 'Followers (66,013)'],
+ labels: ['Non-Followers (967,440)', 'Followers (244,393)'],
  datasets: [{
- data: [253829, 66013],
+ data: [967440, 244393],
  backgroundColor: ['#0f4c5c', '#e36414'],
  borderWidth: 2,
  borderColor: '#ffffff'
@@ -1264,7 +1612,7 @@
  legend: { position: 'right', labels: { font: { size: 12 } } },
  tooltip: {
  callbacks: {
- label: ctx => `${ctx.parsed.toLocaleString()} views (${((ctx.parsed / 319842) * 100).toFixed(1)}%)`
+ label: ctx => `${ctx.parsed.toLocaleString()} views (${((ctx.parsed / 1211833) * 100).toFixed(1)}%)`
  }
  }
  }
@@ -1294,6 +1642,108 @@
  y: {
  beginAtZero: true,
  max: 45,
+ grid: { color: '#e2e8f0' },
+ ticks: { callback: v => v + '%' }
+ },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+
+ // 5b. Facebook Non-Follower vs Follower Reach Split (90D)
+ new Chart(document.getElementById('fbReachSplitChart'), {
+ type: 'doughnut',
+ data: {
+ labels: ['Non-Followers (98%)', 'Followers (2%)'],
+ datasets: [{
+ data: [98, 2],
+ backgroundColor: ['#2563eb', '#93c5fd'],
+ borderWidth: 2,
+ borderColor: '#ffffff',
+ hoverOffset: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: '58%',
+ plugins: {
+ legend: { position: 'right', labels: { font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => ctx.dataIndex === 0
+ ? 'Non-Followers: 98% (~1,274,000 views)'
+ : 'Followers: 2% (~26,000 views)'
+ }
+ }
+ }
+ }
+ });
+
+ // 5b2. Facebook Reel Engagement Split (90D: 11,982 vs 1,144)
+ new Chart(document.getElementById('fbReelEngChart'), {
+ type: 'doughnut',
+ data: {
+ labels: ['Non-Followers (11,982)', 'Followers (1,144)'],
+ datasets: [{
+ data: [11982, 1144],
+ backgroundColor: ['#0f4c5c', '#e36414'],
+ borderWidth: 2,
+ borderColor: '#ffffff',
+ hoverOffset: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: '58%',
+ plugins: {
+ legend: { position: 'right', labels: { font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => `${ctx.parsed.toLocaleString()} engagements (${((ctx.parsed / 13126) * 100).toFixed(1)}%)`
+ }
+ }
+ }
+ }
+ });
+
+ // 5c. Facebook Share of Cross-Platform Campaign
+ new Chart(document.getElementById('fbPlatformShareChart'), {
+ type: 'bar',
+ data: {
+ labels: ['Instagram', 'Facebook', 'YouTube Shorts'],
+ datasets: [
+ {
+ label: 'Share of Total Views (%)',
+ data: [53.8, 41.9, 4.4],
+ backgroundColor: '#0f4c5c',
+ borderRadius: 6
+ },
+ {
+ label: 'Share of Followers / Subs (%)',
+ data: [72.6, 25.6, 1.8],
+ backgroundColor: '#2563eb',
+ borderRadius: 6
+ }
+ ]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { position: 'top', labels: { font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`
+ }
+ }
+ },
+ scales: {
+ y: {
+ beginAtZero: true,
+ max: 85,
  grid: { color: '#e2e8f0' },
  ticks: { callback: v => v + '%' }
  },
@@ -1356,6 +1806,66 @@
  beginAtZero: true,
  max: 6,
  title: { display: true, text: 'Subs / 1K Views' },
+ grid: { drawOnChartArea: false }
+ },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+
+ // 6b. YouTube Top 4 Dual Axis: 90D Watch Time (hrs) vs Likes
+ new Chart(document.getElementById('ytDepthChart'), {
+ type: 'bar',
+ data: {
+ labels: [
+ 'Chennai Data Entry\n(₹25K–₹43K)',
+ 'Chennai ₹30K\n(+ Food)',
+ 'Chennai Work\nFrom Home',
+ '10th Pass Chennai\nTelecalling'
+ ],
+ datasets: [
+ {
+ label: 'Watch Time (hrs · 90D)',
+ data: [80.0, 26.0, 15.8, 13.1],
+ backgroundColor: 'rgba(20, 184, 166, 0.85)',
+ borderRadius: 7,
+ yAxisID: 'y'
+ },
+ {
+ label: 'Likes (90D)',
+ data: [378, 65, 63, 59],
+ type: 'line',
+ borderColor: '#4f46e5',
+ backgroundColor: '#4f46e5',
+ borderWidth: 3,
+ pointRadius: 6,
+ pointHoverRadius: 8,
+ tension: 0.25,
+ yAxisID: 'y1'
+ }
+ ]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ interaction: { mode: 'index', intersect: false },
+ plugins: {
+ legend: { position: 'top' }
+ },
+ scales: {
+ y: {
+ type: 'linear',
+ position: 'left',
+ beginAtZero: true,
+ title: { display: true, text: 'Watch Time (hrs)' },
+ grid: { color: '#e2e8f0' }
+ },
+ y1: {
+ type: 'linear',
+ position: 'right',
+ beginAtZero: true,
+ title: { display: true, text: 'Likes (90D)' },
  grid: { drawOnChartArea: false }
  },
  x: { grid: { display: false } }
