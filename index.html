@@ -4,7 +4,7 @@
  <meta charset="UTF-8" />
  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
  <title>Tamizha Jobs — Growth & Marketing Analytics Dashboard | B.L Akash Narayan</title>
- <meta name="description" content="Interactive multi-channel marketing analytics dashboard for Tamizha Jobs (Aug–Dec 2026) tracking 3.1M+ cross-platform views, 23K+ followers, 50.2K Google Search Console impressions, and 7,550 app sign-ups." />
+ <meta name="description" content="Interactive multi-channel marketing analytics dashboard for Tamizha Jobs (Aug–Dec 2026) tracking 3.1M+ cross-platform views, 23.4K+ followers & subs, 6,720 LinkedIn organic impressions, 50.2K Google Search Console impressions, and 7,550 app sign-ups." />
  <link rel="preconnect" href="https://fonts.googleapis.com" />
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -217,7 +217,7 @@
  font-family: inherit;
  font-size: 0.86rem;
  font-weight: 600;
- padding: 0.6rem 1.05rem;
+ padding: 0.58rem 0.9rem;
  border-radius: 8px;
  cursor: pointer;
  transition: all 0.18s ease;
@@ -252,14 +252,18 @@
  border: 1px solid var(--border);
  margin-bottom: 1.25rem;
  }
- .grid-2 .card { margin-bottom: 0; }
+ .grid-2 .card { margin-bottom: 0; display: flex; flex-direction: column; }
  .card-header {
  display: flex;
  justify-content: space-between;
  align-items: flex-start;
  gap: 0.75rem;
- flex-wrap: wrap;
+ flex-wrap: nowrap;
  margin-bottom: 1rem;
+ }
+ .card-header > div:first-child {
+ flex: 1;
+ min-width: 0;
  }
  .card-title {
  font-size: 1.02rem;
@@ -452,6 +456,7 @@
  .footer a:hover { text-decoration: underline; }
 
  @media (max-width: 640px) {
+ .card-header { flex-wrap: wrap; }
  .hero { padding: 1.75rem 1rem 2.75rem; }
  .main { padding: 0 1rem 2.5rem; }
  .grid-2 { grid-template-columns: 1fr; }
@@ -479,7 +484,7 @@
  <h1 class="hero-title">Tamizha Jobs Growth &amp; Marketing Analytics Dashboard</h1>
  <p class="hero-sub">
  Multi-channel performance tracking for the Tamizha Jobs mobile app across Instagram, Facebook, YouTube Shorts,
- and Google Search Console — built by <strong>B.L Akash Narayan</strong> (Digital Marketing Intern, Jime Developers).
+ LinkedIn, and Google Search Console — built by <strong>B.L Akash Narayan</strong> (Digital Marketing Intern, Jime Developers).
  </p>
  <div class="meta-strip">
  <span class="meta-chip"><strong>Stack:</strong> Python (Pandas) · HTML/CSS/JS · Chart.js · GSC Exports</span>
@@ -503,14 +508,14 @@
  <div class="kpi-card" style="--card-accent: #e36414;">
  <div class="kpi-label">Cross-Platform Views</div>
  <div class="kpi-value">3.1M+</div>
- <span class="kpi-delta delta-neutral">IG · FB · YT Shorts</span>
- <div class="kpi-note">IG 1.67M+ · FB 1.3M · YT Shorts 135.5K</div>
+ <span class="kpi-delta delta-neutral">IG · FB · YT Shorts · LI</span>
+ <div class="kpi-note">IG 1.67M+ · FB 1.3M · YT 135.5K · LI 6.7K imp.</div>
  </div>
  <div class="kpi-card" style="--card-accent: #2563eb;">
  <div class="kpi-label">Combined Followers &amp; Subs</div>
  <div class="kpi-value">23.4K+</div>
- <span class="kpi-delta delta-up">↑ IG 16,986 · YT +420</span>
- <div class="kpi-note">Incl. FB 6K (Aug–Nov 2026 baseline)</div>
+ <span class="kpi-delta delta-up">↑ IG 16,986 · YT +420 · LI 50</span>
+ <div class="kpi-note">23,456 exact incl. FB 6K (Sep–Nov 90D)</div>
  </div>
  <div class="kpi-card" style="--card-accent: #059669;">
  <div class="kpi-label">GSC Search Impressions</div>
@@ -526,6 +531,7 @@
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram">Instagram (90D / 30D)</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="facebook">Facebook (90D / 30D)</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="youtube">YouTube Shorts</button>
+ <button class="tab-btn" role="tab" aria-selected="false" data-tab="linkedin">LinkedIn</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="seo">Search Console (SEO)</button>
  <button class="tab-btn" role="tab" aria-selected="false" data-tab="strategy">Hook Strategy &amp; Notes</button>
  </div>
@@ -537,7 +543,7 @@
  <div class="card-header">
  <div>
  <h2 class="card-title">Cumulative Views by Platform</h2>
- <p class="card-sub">Cross-channel reach (~3.11M+ total views across campaign)</p>
+ <p class="card-sub">Video/social reach (~3.11M+ views; excl. 6,720 LinkedIn organic imp.)</p>
  </div>
  <span class="scope-badge baseline">Mixed Window · Labeled</span>
  </div>
@@ -550,7 +556,7 @@
  <div class="card-header">
  <div>
  <h2 class="card-title">Audience Distribution (Followers &amp; Subs)</h2>
- <p class="card-sub">Instagram Dec 2026 · YouTube gained · Facebook Aug–Nov baseline</p>
+ <p class="card-sub">23,456 total: IG &amp; YT (Dec 17) · LinkedIn (Dec 18) · FB (Sep–Nov)</p>
  </div>
  <span class="scope-badge live">Updated Dec 2026</span>
  </div>
@@ -567,7 +573,7 @@
  <h2 class="card-title">App Sign-Up Progression</h2>
  <p class="card-sub">Reported cumulative sign-ups from internship launch to close</p>
  </div>
- <span class="scope-badge live">7,550 Verified</span>
+ <span class="scope-badge live">7,550 Total</span>
  </div>
  <div class="chart-wrap short">
  <canvas id="signupGrowthChart"></canvas>
@@ -577,11 +583,11 @@
  <div class="card">
  <div class="card-header">
  <div>
- <h2 class="card-title">Facebook Baseline Snapshot</h2>
- <p class="card-sub">Jime Developers campaign baseline (Aug – Nov 2026)</p>
+ <h2 class="card-title">Facebook 90D &amp; 30D Snapshot</h2>
+ <p class="card-sub">Meta Analytics 90D (Sep 2 – Nov 30, 2026) + 30D Business Dashboard</p>
  </div>
- <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
- <span class="scope-badge baseline">Aug–Nov 2026 Baseline</span>
+ <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap; justify-content:flex-end; flex-shrink:0;">
+ <span class="scope-badge live">Sep–Nov 2026</span>
  <button type="button" class="inline-link-btn" data-jump-tab="facebook">Open Facebook tab →</button>
  </div>
  </div>
@@ -604,7 +610,7 @@
  <div class="mini-stat">
  <div class="m-label">Followers</div>
  <div class="m-val">6,000</div>
- <div class="m-sub">Baseline snapshot</div>
+ <div class="m-sub">Sep–Nov 90D</div>
  </div>
  <div class="mini-stat">
  <div class="m-label">DM Inquiries</div>
@@ -613,7 +619,7 @@
  </div>
  </div>
  <p class="kpi-note">
- Verified Meta Insights (90D Sep–Nov 2026: <strong>1.3M views</strong>, <strong>951K viewers</strong>, <strong>556K 3s views</strong>; 30D Business Dashboard: <strong>406,101 views</strong>, <strong>1,543 follows</strong>, <strong>64 DM inquiries</strong>). Instagram Aug–Nov baseline: 1.67M+ views, 58K+ interactions, 11K profile visits, 623 bio-link taps.
+ Verified Meta Insights (90D Sep–Nov 2026: <strong>1.3M views</strong>, <strong>951K viewers</strong>, <strong>556K 3s views</strong>; 30D Business Dashboard: <strong>406,101 views</strong>, <strong>1,543 follows</strong>, <strong>64 DM inquiries</strong>). Instagram Aug–Nov baseline: 1.67M+ views, 58K+ interactions, 11K profile visits, 623 bio-link taps. LinkedIn (Aug 22–Dec 18): 6,720 organic impressions, 78 engagements, 50 followers.
  </p>
  </div>
  </div>
@@ -955,7 +961,7 @@
  <div class="card-header">
  <div>
  <h2 class="card-title">Facebook Share of Cross-Platform Campaign</h2>
- <p class="card-sub">Share of total views (~3.11M+) vs. combined followers &amp; subs (23.4K+)</p>
+ <p class="card-sub">Share of views/imp. (~3.11M+) vs. combined audience (23,456 incl. LinkedIn)</p>
  </div>
  <span class="scope-badge baseline">Mixed Window</span>
  </div>
@@ -965,7 +971,7 @@
  <div class="insight-grid">
  <div class="insight-box">
  <h4>Widest Cold-Discovery Engine</h4>
- Reaching <strong>951K unique viewers</strong> at <strong>98% non-follower reach</strong> made Facebook the strongest top-of-funnel discovery channel across Tamil Nadu — outpacing Instagram's 79.3% non-follower share.
+ Reaching <strong>951K unique viewers</strong> at <strong>98% non-follower reach</strong> made Facebook the strongest top-of-funnel discovery channel across Tamil Nadu — outpacing Instagram's 79.5% 90-day non-follower share.
  </div>
  <div class="insight-box orange">
  <h4>Strong Hook Retention on Reels</h4>
@@ -1217,7 +1223,169 @@
  </div>
  </section>
 
- <!-- TAB 5: GOOGLE SEARCH CONSOLE -->
+ <!-- TAB 5: LINKEDIN -->
+ <section id="tab-linkedin" class="tab-panel" role="tabpanel">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">LinkedIn Company Page Analytics — Tamizha Jobs</h2>
+ <p class="card-sub">Organic content performance · Aug 22 – Dec 18, 2026 (LinkedIn Company Admin Analytics)</p>
+ </div>
+ <span class="scope-badge live">Aug 22 – Dec 18, 2026</span>
+ </div>
+ <div class="mini-stats">
+ <div class="mini-stat">
+ <div class="m-label">Impressions</div>
+ <div class="m-val">6,720</div>
+ <div class="m-sub"><span class="m-up">▲ +3,418.3%</span> · 100% organic</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Reactions</div>
+ <div class="m-val">73</div>
+ <div class="m-sub"><span class="m-up">▲ +2,333.3%</span> · 93.6% of eng.</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Comments</div>
+ <div class="m-val">3</div>
+ <div class="m-sub">0% change · 3.8% of eng.</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Reposts</div>
+ <div class="m-val">2</div>
+ <div class="m-sub">0% change · 2.6% of eng.</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Total Engagements</div>
+ <div class="m-val">78</div>
+ <div class="m-sub">1.16% eng. rate · 11.6 / 1K</div>
+ </div>
+ <div class="mini-stat">
+ <div class="m-label">Page Followers</div>
+ <div class="m-val">50</div>
+ <div class="m-sub">134.4 imp. / follower</div>
+ </div>
+ </div>
+ <div class="insight-box" style="margin: 0; background: var(--surface-alt); border-left-color: #0a66c2;">
+ <strong>Organic trajectory &amp; Oct 1 peak:</strong> LinkedIn delivered <strong>6,720</strong> organic impressions from a <strong>50-follower</strong> employer-brand page (~134.4 impressions per follower), peaking just above <strong>2,000 impressions</strong> around <strong>Oct 1, 2026</strong> — aligning with the October app sign-up peak (<strong>2,078</strong>) — before tapering through November and early December.
+ </div>
+ </div>
+
+ <div class="grid-2">
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Engagement Action Breakdown</h2>
+ <p class="card-sub">78 total organic interactions (Reactions, Comments &amp; Reposts)</p>
+ </div>
+ <span class="scope-badge baseline">Organic Only</span>
+ </div>
+ <div class="chart-wrap short">
+ <canvas id="liEngagementChart"></canvas>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">Engagement Mix (% Share)</h2>
+ <p class="card-sub">Reactions accounted for 93.6% of all LinkedIn page interactions</p>
+ </div>
+ <span class="scope-badge live">78 Interactions</span>
+ </div>
+ <div class="chart-wrap short">
+ <canvas id="liMixChart"></canvas>
+ </div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-header">
+ <div>
+ <h2 class="card-title">LinkedIn Summary &amp; Derived Ratios</h2>
+ <p class="card-sub">Reported Company Admin metrics (Aug 22 – Dec 18, 2026) and transparently labeled ratios</p>
+ </div>
+ </div>
+ <div class="table-wrap" style="margin-bottom: 1.25rem;">
+ <table>
+ <thead>
+ <tr>
+ <th>Metric</th>
+ <th class="num">Value</th>
+ <th>Period Change</th>
+ <th>Type / Context</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td><strong>Organic Impressions</strong></td>
+ <td class="num">6,720</td>
+ <td class="num" style="color: var(--emerald);">+3,418.3%</td>
+ <td>Reported · Peak &gt;2,000 around Oct 1</td>
+ </tr>
+ <tr>
+ <td><strong>Reactions</strong></td>
+ <td class="num">73</td>
+ <td class="num" style="color: var(--emerald);">+2,333.3%</td>
+ <td>Reported · 93.6% of public engagements</td>
+ </tr>
+ <tr>
+ <td><strong>Comments</strong></td>
+ <td class="num">3</td>
+ <td class="num">0%</td>
+ <td>Reported · 3.8% of public engagements</td>
+ </tr>
+ <tr>
+ <td><strong>Reposts</strong></td>
+ <td class="num">2</td>
+ <td class="num">0%</td>
+ <td>Reported · 2.6% of public engagements</td>
+ </tr>
+ <tr>
+ <td><strong>Total Engagements</strong></td>
+ <td class="num">78</td>
+ <td class="num">—</td>
+ <td>Derived · Reactions + Comments + Reposts</td>
+ </tr>
+ <tr>
+ <td><strong>Engagement Rate</strong></td>
+ <td class="num">1.16%</td>
+ <td class="num">—</td>
+ <td>Derived · 78 ÷ 6,720 (11.61 per 1K imp.)</td>
+ </tr>
+ <tr>
+ <td><strong>Page Followers</strong></td>
+ <td class="num">50</td>
+ <td class="num">—</td>
+ <td>Reported · 0.2% of 23,456 combined audience</td>
+ </tr>
+ <tr>
+ <td><strong>Impressions per Follower</strong></td>
+ <td class="num">134.4</td>
+ <td class="num">—</td>
+ <td>Derived · 6,720 ÷ 50 (employer-brand reach)</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="insight-grid">
+ <div class="insight-box" style="border-left-color: #0a66c2;">
+ <h4>Strong Organic Discovery Ratio</h4>
+ Generating <strong>6,720</strong> organic impressions from just <strong>50</strong> followers (~134× follower base) shows Tamil Nadu hiring updates circulated beyond direct page followers via feed shares and network visibility.
+ </div>
+ <div class="insight-box orange">
+ <h4>Aligned with October Campaign Peak</h4>
+ The LinkedIn impression curve stayed strong from late August through early October (peaking above <strong>2,000</strong> around Oct 1), coinciding directly with the campaign's October sign-up high (<strong>2,078</strong>).
+ </div>
+ <div class="insight-box emerald">
+ <h4>B2B &amp; Employer-Brand Channel</h4>
+ While Instagram, Facebook, and YouTube Shorts drove candidate volume (3.1M+ views), LinkedIn established corporate credibility for recruiters and partner employers — with <strong>no paid ad spend</strong>.
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- TAB 6: GOOGLE SEARCH CONSOLE -->
  <section id="tab-seo" class="tab-panel" role="tabpanel">
  <div class="card">
  <div class="card-header">
@@ -1322,7 +1490,7 @@
  </div>
  </section>
 
- <!-- TAB 6: STRATEGY & METHODOLOGY -->
+ <!-- TAB 7: STRATEGY & METHODOLOGY -->
  <section id="tab-strategy" class="tab-panel" role="tabpanel">
  <div class="grid-2">
  <div class="card">
@@ -1378,7 +1546,7 @@
  </tr>
  <tr>
  <td><strong>Social Distribution</strong></td>
- <td>Instagram Reels &amp; Stories, Facebook Page, YouTube Shorts, Meta Business Suite</td>
+ <td>Instagram Reels &amp; Stories, Facebook Page, YouTube Shorts, LinkedIn Company Page, Meta Business Suite</td>
  </tr>
  <tr>
  <td><strong>AI Content Production</strong></td>
@@ -1431,6 +1599,11 @@
  <td>YouTube Shorts</td>
  <td>365D (Dec 17) + 90D (Sep 1 – Nov 29) + Dec 1</td>
  <td>Dec 17 cumulative: 135,452 views, 57,245 engaged views, +420 subs. 90D depth: 253.9 watch hrs, 1,102 likes (+1,024%), 46,122 engaged views (+992%), +347 subs (+1,345%). Dec 1 all-time: 1.2K likes, 679 shares, 75 comments. Views &amp; watch time include co-viewing effective Nov 16, 2026.</td>
+ </tr>
+ <tr>
+ <td>LinkedIn Company Page</td>
+ <td>Aug 22 – Dec 18, 2026</td>
+ <td>100% organic: 6,720 impressions (+3,418.3%), 73 reactions (+2,333.3%), 3 comments, 2 reposts, 50 followers. Tracked separately as impressions (distinct from IG/FB/YT video views).</td>
  </tr>
  <tr>
  <td>Google Search Console</td>
@@ -1496,7 +1669,7 @@
  new Chart(document.getElementById('channelViewsChart'), {
  type: 'bar',
  data: {
- labels: ['Instagram (Aug–Nov*)', 'Facebook (Aug–Nov)', 'YouTube Shorts (Dec)'],
+ labels: ['Instagram (Aug–Nov*)', 'Facebook (Sep–Nov)', 'YouTube Shorts (Dec)'],
  datasets: [{
  label: 'Views',
  data: [1670000, 1300000, 135452],
@@ -1533,10 +1706,10 @@
  new Chart(document.getElementById('audienceMixChart'), {
  type: 'doughnut',
  data: {
- labels: ['Instagram (16,986 · Dec)', 'Facebook (6,000 · Aug–Nov)', 'YouTube (+420 Subs · Dec)'],
+ labels: ['Instagram (16,986 · Dec)', 'Facebook (6,000 · Sep–Nov)', 'YouTube (+420 Subs · Dec)', 'LinkedIn (50 · Dec 18)'],
  datasets: [{
- data: [16986, 6000, 420],
- backgroundColor: ['#e11d48', '#2563eb', '#dc2626'],
+ data: [16986, 6000, 420, 50],
+ backgroundColor: ['#e11d48', '#2563eb', '#dc2626', '#0a66c2'],
  borderWidth: 2,
  borderColor: '#ffffff',
  hoverOffset: 8
@@ -1713,17 +1886,17 @@
  new Chart(document.getElementById('fbPlatformShareChart'), {
  type: 'bar',
  data: {
- labels: ['Instagram', 'Facebook', 'YouTube Shorts'],
+ labels: ['Instagram', 'Facebook', 'YouTube Shorts', 'LinkedIn'],
  datasets: [
  {
- label: 'Share of Total Views (%)',
- data: [53.8, 41.9, 4.4],
+ label: 'Share of Views / Imp. (%)',
+ data: [53.7, 41.8, 4.4, 0.2],
  backgroundColor: '#0f4c5c',
  borderRadius: 6
  },
  {
  label: 'Share of Followers / Subs (%)',
- data: [72.6, 25.6, 1.8],
+ data: [72.4, 25.6, 1.8, 0.2],
  backgroundColor: '#2563eb',
  borderRadius: 6
  }
@@ -1869,6 +2042,66 @@
  grid: { drawOnChartArea: false }
  },
  x: { grid: { display: false } }
+ }
+ }
+ });
+
+
+ // 6c. LinkedIn Engagement Action Breakdown (Bar)
+ new Chart(document.getElementById('liEngagementChart'), {
+ type: 'bar',
+ data: {
+ labels: ['Reactions', 'Comments', 'Reposts'],
+ datasets: [{
+ label: 'Organic Count',
+ data: [73, 3, 2],
+ backgroundColor: ['#0a66c2', '#0f4c5c', '#e36414'],
+ borderRadius: 8,
+ barThickness: 54
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ plugins: {
+ legend: { display: false },
+ tooltip: {
+ callbacks: {
+ label: ctx => `${ctx.parsed.y} ${ctx.label.toLowerCase()} (${((ctx.parsed.y / 78) * 100).toFixed(1)}% of eng.)`
+ }
+ }
+ },
+ scales: {
+ y: { beginAtZero: true, max: 85, grid: { color: '#e2e8f0' } },
+ x: { grid: { display: false } }
+ }
+ }
+ });
+
+ // 6d. LinkedIn Engagement Mix (% Share Doughnut)
+ new Chart(document.getElementById('liMixChart'), {
+ type: 'doughnut',
+ data: {
+ labels: ['Reactions (73)', 'Comments (3)', 'Reposts (2)'],
+ datasets: [{
+ data: [73, 3, 2],
+ backgroundColor: ['#0a66c2', '#0f4c5c', '#e36414'],
+ borderWidth: 2,
+ borderColor: '#ffffff',
+ hoverOffset: 6
+ }]
+ },
+ options: {
+ responsive: true,
+ maintainAspectRatio: false,
+ cutout: '60%',
+ plugins: {
+ legend: { position: 'right', labels: { font: { size: 12 } } },
+ tooltip: {
+ callbacks: {
+ label: ctx => `${ctx.label}: ${((ctx.parsed / 78) * 100).toFixed(1)}%`
+ }
+ }
  }
  }
  });

@@ -1,18 +1,18 @@
 # Tamizha Jobs — Growth & Marketing Analytics Dashboard
 
-Interactive multi-channel marketing analytics dashboard tracking organic social reach, short-form video performance, SEO visibility, and mobile app growth for the **Tamizha Jobs** mobile app (`tamizhajobs.com`) during my 4-month **Digital Marketing Internship at Jime Developers** *(Aug 2026 – Dec 2026)*.
+Interactive multi-channel marketing analytics dashboard tracking organic social reach, short-form video performance, SEO visibility, B2B/employer-brand presence, and mobile app growth for the **Tamizha Jobs** mobile app (`tamizhajobs.com`) during my 4-month **Digital Marketing Internship at Jime Developers** *(Aug 2026 – Dec 2026)*.
 
 **Live Dashboard:** https://akashnarayan2509-lgtm.github.io/tamizha-jobs-marketing-analytics/
 
 ---
 
-## Executive Summary (Snapshot Finalized 18 Dec 2026)
+## Executive Summary (Snapshot Finalized Dec 2026)
 
 | Metric | Result | Window / Context |
 | :--- | :--- | :--- |
 | **App Sign-Ups** | **7,550** | Aug – Dec 2026 (+1,007 / +15.4% vs. 6,543 Nov baseline; Oct peak: 2,078) |
-| **Cross-Platform Views** | **3.1M+** | IG 1.67M+ (Aug–Nov) · FB 1.3M (90D Sep–Nov) · YT Shorts 135,452 (Dec 17) |
-| **Combined Followers & Subs** | **23.4K+** | IG 16,986 (Dec 17) · FB 6,000 (90D Sep–Nov) · YT +420 subs gained (Dec 17) |
+| **Cross-Platform Views / Imp.** | **3.1M+** | IG 1.67M+ (Aug–Nov) · FB 1.3M (90D Sep–Nov) · YT Shorts 135,452 (Dec 17) · LinkedIn 6,720 imp. (Aug 22–Dec 18) |
+| **Combined Followers & Subs** | **23.4K+** | **23,456 exact:** IG 16,986 (Dec 17) · FB 6,000 (Sep–Nov) · YT +420 subs (Dec 17) · LinkedIn 50 (Dec 18) |
 | **GSC Search Impressions** | **50.2K** | 6-mo Web view ending 18 Dec 2026 (+69.0% vs. 29.7K earlier 3-mo) |
 | **GSC Organic Clicks** | **1.81K** | **3.6% average CTR** · **6.9 average position** (+67.6% vs. 1.08K earlier) |
 
@@ -45,7 +45,12 @@ Interactive multi-channel marketing analytics dashboard tracking organic social 
   - *Chennai Work From Home Job (₹45K...)* — **7.9K views**, **37 subs** (**4.68 subs/1K views** ★), **15.8 watch hrs**, **63 likes**
   - *10th Pass Chennai Telecalling* — **7.3K views**, **26 subs**, **13.1 watch hrs**, **59 likes**
 
-### 4. Google Search Console (`tamizhajobs.com`, 6-Month Web View ending 18 Dec 2026)
+### 4. LinkedIn Company Page (`Aug 22 – Dec 18, 2026`, 100% Organic)
+- **Organic Reach:** **6,720 impressions** (**+3,418.3%** vs. prior period) — peaking above **2,000 impressions** around **Oct 1, 2026**, aligning with the October app sign-up peak (2,078)
+- **Engagement:** **78 total engagements** (**1.16% engagement rate** · 11.6 per 1K imp.) — **73 reactions** (**+2,333.3%**; 93.6% of eng.), **3 comments**, **2 reposts**
+- **Audience & Efficiency:** **50 followers** (**134.4 impressions per follower**) — tracked separately from video views as a B2B & employer-brand channel
+
+### 5. Google Search Console (`tamizhajobs.com`, 6-Month Web View ending 18 Dec 2026)
 - **Impressions:** **50.2K** (+69.0% vs. 29.7K earlier 3-month view; sharp inflection from mid-October through December 2026)
 - **Clicks:** **1.81K** (+67.6% vs. 1.08K) | **Average CTR:** **3.6%** | **Average Position:** **6.9**
 - **Technical SEO Enhancements:** Active `Job Postings` and `Breadcrumbs` structured data
